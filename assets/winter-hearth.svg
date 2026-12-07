@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <title>Тёплый свет и дым над зимней избой</title>
+  <style>
+    .ember { animation: ember 6.4s ease-in-out infinite alternate; }
+    .wisp { animation: drift 11s ease-in-out infinite alternate; }
+    .wisp-soft { animation: drift 15s ease-in-out -4s infinite alternate-reverse; }
+    @keyframes ember { 0%,35% { opacity: .63; } 67%,100% { opacity: .98; } }
+    @keyframes drift { from { opacity: .66; transform: translate(-2px,2px); } to { opacity: .98; transform: translate(11px,-6px); } }
+    @media(prefers-reduced-motion:reduce) { .ember,.wisp,.wisp-soft { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="warm">
+      <stop offset="0" stop-color="#ffe2a3" stop-opacity=".66"/>
+      <stop offset=".34" stop-color="#ffbf68" stop-opacity=".39"/>
+      <stop offset=".62" stop-color="#f6a14c" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#f3a156" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stack" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#353336"/><stop offset="1" stop-color="#5a4943"/>
+    </linearGradient>
+    <linearGradient id="steam" x1="1290" y1="453" x2="1440" y2="262" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0e0df" stop-opacity=".12"/>
+      <stop offset=".28" stop-color="#d2d3d9" stop-opacity=".72"/>
+      <stop offset=".56" stop-color="#ccd0d9" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#c1c5d5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-20%" width="180%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="softer" x="-30%" y="-25%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <!-- All coordinates match the 1800 × 1200 winter photo. -->
+  <path d="M1289 500Q1311 495 1343 500L1368 517Q1327 511 1281 513Z" fill="#404655" opacity=".34" filter="url(#soft)"/>
+  <path d="M1296 436L1327 430L1345 440L1343 501L1322 510L1297 502Z" fill="#36363e"/>
+  <path d="M1296 438L1328 442L1322 509L1297 502Z" fill="url(#stack)"/>
+  <path d="M1328 442L1345 440L1343 501L1322 510Z" fill="#262b37"/>
+  <g fill="none" stroke="#958072" opacity=".34" stroke-width="1.45">
+    <path d="M1297 454L1326 459M1297 472L1325 477M1297 488L1323 494M1310 455L1310 473M1317 476L1316 492M1306 491L1306 504"/>
+  </g>
+  <path d="M1291 430Q1294 425 1307 426L1326 424L1349 434L1347 442L1329 448L1292 442Z" fill="#3c3a42"/>
+  <path d="M1291 430Q1297 421 1313 424Q1328 419 1348 433L1349 438Q1334 438 1327 442L1291 436Z" fill="#abb1c0"/>
+  <path d="M1300 430L1323 426L1338 432L1320 436Z" fill="#343a45"/>
+  <path class="wisp-soft" d="M1320 437C1276 409 1329 373 1377 360C1414 350 1409 319 1451 300C1494 279 1507 263 1519 243C1508 299 1480 328 1448 345C1423 360 1427 388 1388 394C1353 400 1319 408 1320 437Z" fill="url(#steam)" filter="url(#softer)" opacity=".55"/>
+  <path class="wisp" d="M1315 435C1302 411 1320 396 1344 384C1363 375 1382 367 1382 347C1384 324 1416 310 1449 294C1424 313 1411 337 1412 351C1416 374 1386 392 1360 399C1338 406 1320 417 1315 435Z" fill="url(#steam)" filter="url(#soft)" opacity=".76"/>
+  <path class="wisp" d="M1317 430C1308 416 1313 403 1325 394C1340 382 1360 380 1372 365C1383 352 1384 336 1401 329C1389 346 1390 363 1380 376C1367 393 1345 392 1331 405C1321 414 1319 423 1317 430Z" fill="#dbe1e6" filter="url(#soft)" opacity=".34"/>
+  <g class="ember">
+    <ellipse cx="1372" cy="694" rx="114" ry="104" fill="url(#warm)" opacity=".64"/>
+    <ellipse cx="1370" cy="698" rx="46" ry="39" fill="url(#warm)" opacity=".42"/>
+    <ellipse cx="1376" cy="785" rx="87" ry="27" fill="url(#warm)" opacity=".11"/>
+  </g>
+</svg>
