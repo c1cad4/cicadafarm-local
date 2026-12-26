@@ -119,16 +119,31 @@ h1{font-size:clamp(2rem,10vw,3.8rem)}
 #methods [aria-pressed=true]{background:#752611;color:#fff3cd}
 #found{margin:8px 0;font-size:14px}
 .recipes details[hidden]{display:none}
+nav{display:flex;justify-content:center;gap:clamp(9px,3vw,34px);position:sticky;top:0;z-index:5;background:#652416;border-bottom:2px solid #dca453}
+nav a{font:600 clamp(12px,3vw,16px) system-ui;color:#ffe4ae;padding:13px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+section,details{scroll-margin-top:60px}
+.pick{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:12px;margin:18px 0;font-weight:600}
+.pick label{min-width:0}
+.pick input,.pick select{width:100%;display:block;margin-top:4px;padding:10px 8px;height:46px;background:#ffe8b7;border:1px solid #996734;border-radius:8px;font:16px system-ui;color:#422412}
+.result{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+#reset{border:none;background:none;text-decoration:underline;color:#732515;font-weight:bold;cursor:pointer;padding:10px 0}
+#more{margin:20px auto;border:0;cursor:pointer;font-size:16px}
+#more:not([hidden]){display:block}
+#backDish:not([hidden]){display:inline-block;margin-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:800px){.pick{grid-template-columns:1fr 1.25fr;font-size:13px}.pick label:first-child{grid-column:1/-1}.pick select{font-size:14px;padding:4px}}
 </style>
 </head>
 <body>
-  <header><div class="wrap"><img src="data:image/png;base64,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" width="39" height="39" alt="">Цикада Ферма</div></header>
+  <header id="top"><div class="wrap"><img src="data:image/png;base64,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" width="39" height="39" alt="">Цикада Ферма</div></header>
+<nav aria-label="Разделы страницы"><a href="#kitchen">Рецепты</a><a href="#portion">Состав</a><a href="#story">О ферме</a><a href="#booking">Заказать</a></nav>
   <main class="wrap">
     <section class="hero" aria-labelledby="welcome">
       <div class="intro">
         <h1 id="welcome">Приятного<br><span>аппетита!</span></h1>
         <p>Спасибо, что выбрали яйца нашей фермы. Мы семейное хозяйство. Сами построили курятник, ухаживаем за птицей и собираем яйца.</p>
-        <a class="button" href="#portion">Рассчитать порцию</a> <a href="#kitchen">18 рецептов ↓</a> <a href="#booking">Заказать яйца</a>
+        <a class="button" href="#kitchen">Выбрать рецепт</a> <a href="#portion">Рассчитать порцию</a>
       </div>
       <figure class="view">
 <div id="yard"><canvas width="768" height="512" aria-label="Куры гуляют на солнечном дворе у родника"></canvas></div>
@@ -225,25 +240,29 @@ requestAnimationFrame(frame)
 })();
 </script>
     </section>
-    <section class="history" id="portion">
-<small>01　/　Состав яйца</small>
+    <section class="history" id="kitchen">
+<small>01　/　Кухня Цикады</small>
+<h2>18 рецептов из одних яиц</h2>
+<p>Все блюда готовятся без соли, масла и молока. Для сковороды важно хорошее антипригарное покрытие.</p>
+<p class="note">Иллюстрации блюд созданы с помощью ИИ. Нажмите на фото, чтобы открыть рецепт.</p><div class="pick">
+<label>Поиск по рецептам<input type="search" id="query" placeholder="Например, рулет"></label>
+<label>Количество яиц<select id="qty"><option value="">Любое</option><option value="2">2 яйца</option><option value="3">3 яйца</option><option value="4">4 яйца</option></select></label>
+<label>Порядок<select id="sort"><option value="fast">Сначала быстрые</option><option value="new">Сначала новые</option><option value="az">По названию</option></select></label>
+</div><div id="methods" role="group" aria-label="Способ приготовления"></div><div class="result"><span id="found" role="status"></span><button id="reset">Сбросить</button></div><div class="recipes" id="recipes"></div><button id="more" class="button">Показать ещё</button>
+<p class="note">Время примерное. Готовьте до плотного белка и желтка, без жидких участков. Смеси из яиц прогревайте в центре до 71 °C. <a href="https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety">Рекомендации FDA</a>.</p>
+</section>
+<section class="history" id="portion">
+<small>02　/　Состав яйца</small>
 <h2>Что в вашей порции?</h2>
 <p>Разбейте яйца в миску и взвесьте без скорлупы. Если весов нет, укажите количество. За одно яйцо берём примерно 50 г.</p>
-<div class="panel">
+<a id="backDish" hidden></a><div class="panel">
 <div class="controls"><label>Яйца, шт.<input id="pieces" inputmode="decimal" value="2" maxlength="9"></label>
 <span aria-hidden="true">≈</span><label>Вес, г<input id="grams" inputmode="decimal" value="100" maxlength="9"></label></div>
 <div id="totals" aria-live="polite"></div></div>
 <p>Холин нужен для передачи сигналов от нервов к мышцам. Витамин D помогает усваивать кальций. Белок даёт организму аминокислоты для обновления тканей.</p>
-<details open><summary>Витамины, минералы и пищевая ценность</summary>
-<table><thead><tr><th>Состав</th><th>100 г</th><th>1 яйцо</th><th>Порция</th></tr></thead><tbody id="data"></tbody></table></details>
-<p class="note">Средние значения для сырых куриных яиц без скорлупы по <a href="https://fdc.nal.usda.gov/food-details/171287/nutrients">USDA FoodData Central</a>. Это ориентир. Размер яиц и состав различаются, при готовке часть витаминов теряется. О роли <a href="https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/">холина</a> и <a href="https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/">витамина D</a>.</p>
-</section>
-<section class="history" id="kitchen">
-<small>02　/　Кухня Цикады</small>
-<h2>Всё из одних яиц</h2>
-<p>Хочется золотистой корочки или нежных слоёв? Выберите способ. В наших версиях нет даже соли и масла. Для сковороды важно хорошее антипригарное покрытие.</p>
-<p class="note">Иллюстрации блюд созданы с помощью ИИ. Нажмите на фото, чтобы открыть рецепт.</p><div id="methods" role="group" aria-label="Способ приготовления"></div><div id="found" role="status"></div><div class="recipes" id="recipes"></div>
-<p class="note">Время примерное. Готовьте до плотного белка и желтка, без жидких участков. Смеси из яиц прогревайте в центре до 71 °C. <a href="https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety">Рекомендации FDA</a>.</p>
+<details><summary>Витамины, минералы и пищевая ценность</summary>
+<table><thead><tr><th>Состав</th><th>100 г</th><th>1 яйцо</th><th>Порция</th></tr></thead><tbody id="data"></tbody></table>
+<p class="note">Средние значения для сырых куриных яиц без скорлупы по <a href="https://fdc.nal.usda.gov/food-details/171287/nutrients">USDA FoodData Central</a>. Это ориентир. Размер яиц и состав различаются, при готовке часть витаминов теряется. О роли <a href="https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/">холина</a> и <a href="https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/">витамина D</a>.</p></details>
 </section>
 <script>
 const byId=id=>document.getElementById(id);
@@ -284,37 +303,56 @@ const dishes=[
 ['Деревенский завтрак','Глазунья под крышкой',2,8,'Крышка удержит пар и поможет прогреть желтки сверху.','Разбейте яйца по одному в чашку и перенесите на чуть тёплую антипригарную сковороду.','Подержите на слабом огне, пока края не побелеют. Накройте крышкой.','Через 5 минут проверьте середину. Когда белок и желток станут плотными, снимите широкой лопаткой.']];
 const methods=['Все','Сковорода','Духовка','На пару','Варка'];
 const kinds=[1,1,4,2,3,4,3,1,1,1,1,2,1,1,2,4,4,1];
+let method=0,limit=6;
+const cards=[],norm=x=>x.toLowerCase().replaceAll('ё','е').trim();
+function filterMenu(reset=true){
+ if(reset)limit=6;
+ const q=norm(byId('query').value),qty=byId('qty').value,sort=byId('sort').value;
+ const matches=cards.filter(({idx})=>{
+ const [country,title,count]=dishes[idx];
+ return (!method||method===kinds[idx])&&(!qty||Number(qty)===count)&&norm(country+' '+title+' '+methods[kinds[idx]]).includes(q);
+ });
+ if(sort==='fast')matches.sort((a,b)=>dishes[a.idx][3]-dishes[b.idx][3]);
+ if(sort==='az')matches.sort((a,b)=>dishes[a.idx][1].localeCompare(dishes[b.idx][1],'ru'));
+ const visible=matches.slice(0,limit);
+ byId('recipes').replaceChildren(...visible.map(x=>x.card));
+ byId('found').textContent=matches.length?'Показано '+visible.length+' из '+matches.length:'Ничего не найдено. Измените условия.';
+ const n=matches.length-visible.length;
+ byId('more').hidden=!n;
+ byId('more').textContent='Показать ещё '+Math.min(6,n);
+ if(!visible.some(x=>'#'+x.card.id===byId('backDish').getAttribute('href')))byId('backDish').hidden=true;
+ [...byId('methods').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===method)));
+}
 methods.forEach((name,i)=>{
  const btn=document.createElement('button');
  btn.textContent=name;
- btn.setAttribute('aria-pressed',String(i===0));
- btn.onclick=()=>{
-  for(const other of byId('methods').children)other.setAttribute('aria-pressed',String(other===btn));
-  let n=0;
-  [...byId('recipes').children].forEach((el,j)=>{
-   el.hidden=i!==0&&kinds[j]!==i;
-   if(el.hidden)el.open=false;else n++;
-  });
-  byId('found').textContent='Показано '+n+' из '+dishes.length;
- };
+ btn.onclick=()=>{method=i;filterMenu()};
  byId('methods').append(btn);
 });
+byId('query').oninput=byId('qty').onchange=byId('sort').onchange=()=>filterMenu();
+byId('reset').onclick=()=>{method=0;byId('query').value=byId('qty').value='';byId('sort').value='fast';filterMenu()};
+byId('more').onclick=()=>{
+ const next=limit;limit+=6;filterMenu(false);
+ byId('recipes').children[next].querySelector('summary').focus();
+};
 for(const [country,title,count,time,desc,...steps] of dishes){
  const card=document.createElement('details');
  card.name='dish';
- const idx=byId('recipes').childElementCount;
- card.innerHTML='<summary><span class="plate" style="background-position:'+idx%3*50+'% '+Math.floor(idx%9/3)*50+'%"></span><small>'+country+' · '+count+' яйца · '+time+' мин</small>'+title+'</summary><p>'+desc+'</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><a href="#portion">Рассчитать на '+count+' яйца ↑</a>';
+ const idx=cards.length;card.id='dish-'+idx;
+ card.innerHTML='<summary><span class="plate" style="background-position:'+idx%3*50+'% '+Math.floor(idx%9/3)*50+'%"></span><small>'+country+' · '+count+' яйца · '+time+' мин</small>'+title+'</summary><p><strong>'+methods[kinds[idx]]+'</strong> · '+desc+'</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><a href="#portion">Рассчитать на '+count+' яйца ↓</a>';
  if(idx<9)card.querySelector('.plate').style.backgroundImage='url(more.webp)';
- card.querySelector('a').onclick=()=>{pcs.value=String(count);calculate(pcs)};
- byId('recipes').append(card);
+ card.querySelector('a').onclick=()=>{pcs.value=String(count);calculate(pcs);
+ const link=byId('backDish');link.href='#'+card.id;link.hidden=false;link.textContent='↑ К рецепту «'+title+'»'};
+ cards.push({idx,card});
 }
+filterMenu();
 </script><section class="history" id="story">
-      <h2>Как всё начиналось</h2>
+      <small>03　/　О ферме</small><h2>Как всё начиналось</h2>
       <p>Ферма выросла из первых грядок и небольшого курятника. Сегодня здесь есть огород, птица, козы и пасека. Мы учимся и развиваем хозяйство шаг за шагом.</p>
-      <a href="../">Больше о Цикаде Ферме</a>
+      <a href="../">На главную страницу фермы</a>
     </section>
-  <section class="history" id="booking"><h2>Бронирование яиц</h2><p>Уточните наличие и договоритесь о получении по телефону.</p><div class="farm-contacts"><a href="tel:+79242364554">+7 (924) 236-45-54</a><a href="tel:+79144048883">+7 (914) 404-88-83</a><a href="tel:+79502829333">+7 (950) 282-93-33</a></div></section>
+  <section class="history" id="booking"><small>04　/　Контакты</small><h2>Бронирование яиц</h2><p>Уточните наличие и договоритесь о получении по телефону.</p><div class="farm-contacts"><a href="tel:+79242364554">+7 (924) 236-45-54</a><a href="tel:+79144048883">+7 (914) 404-88-83</a><a href="tel:+79502829333">+7 (950) 282-93-33</a></div></section>
   </main>
-  <footer><div class="wrap">Цикада Ферма</div></footer>
+  <footer><div class="wrap">Цикада Ферма <a href="#top" style="float:right;color:inherit">Наверх ↑</a></div></footer>
 </body>
 </html>
