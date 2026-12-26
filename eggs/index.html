@@ -71,12 +71,13 @@ html{scroll-behavior:smooth}
 .egg-bowl span:nth-child(2){animation-delay:.25s}.egg-bowl span:last-child{animation-delay:.5s}
 details[open]>:not(summary),#totals b{animation:rise .28s ease-out}
 }
-html{background:#ede1c7}
-body{background:repeating-linear-gradient(90deg,#8c542d12 0 1px,transparent 1px 5px),linear-gradient(90deg,#b77d48,#ebc68e 25%,#d19c63)}
-header,main{background:#fff8e9}
-main.wrap{padding:clamp(16px,3vw,44px);width:min(1160px,98%);box-shadow:0 12px 50px #47251045}
-main:before,main:after{content:'';display:block;height:18px;background:repeating-conic-gradient(from 45deg,#a43222 0 25%,transparent 0 50%) 0 0/18px 18px;border-block:2px solid #a43222;margin-block:0 26px}
-main:after{margin:28px 0 0}
+html{background:#78401d;color:#3d2416}
+body{--edge:min(10vw,148px);position:relative;background:#82431e url(linen.webp) left top/1900px auto repeat-y}
+body:before,body:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--edge);background:url(linen.webp) left top/510% auto repeat-y;pointer-events:none}
+body:after{left:auto;right:0;background-position:right top}
+header,footer{background:#652416;color:#ffdfa1;border-block:3px double #dd9c47}
+header .wrap,footer .wrap{width:min(1080px,calc(100% - 2 * var(--edge) - 36px))}
+main.wrap{width:calc(100% - 2 * var(--edge));padding:clamp(16px,3vw,44px) max(3vw,calc((100% - 1080px)/2));background:linear-gradient(#ffdf9ada,#f9d18edb),url(linen.webp) center top/170% auto repeat-y;box-shadow:inset 0 0 40px #9b401d44;border-inline:3px double #a25021}
 .hero{grid-template-columns:4fr 6fr;gap:24px}
 h1 span,small{color:#982f1f}
 #yard{aspect-ratio:3/2;background:url(yard.webp) 0 0/200% 200%;border-radius:8px;box-shadow:0 0 0 5px #854824,0 6px 12px #4e291e40;overflow:hidden}
@@ -93,6 +94,26 @@ figcaption{text-align:center;font:italic 17px/1.35 Georgia;color:#664330}
 @media(min-width:950px){.recipes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.intro p{max-width:none}.intro .button{margin-bottom:10px}}
 @media(max-width:480px){main.wrap{width:100%}.seasons button{padding:9px 5px}th:first-child{width:32%;overflow-wrap:anywhere}}
+
+.history,details,td,th{border-color:#b77640}
+.recipes details{background:#f8cc7c;border:1px solid #ac5924;box-shadow:0 5px 14px #68240633}
+h1 span,small,.recipes summary:after,summary:hover{color:#79200f}
+table{background:#fce0a688}
+tr:nth-child(even){background:#ae531511}
+td:last-child,th:last-child{background:#efb961}
+input,.seasons button{background:#ffdf9b;color:#402014}
+.seasons [aria-pressed=true]{color:#ffebbb}
+figcaption{color:#532512}
+@media(max-width:1050px){body{--edge:7vw}}
+@media(max-width:740px){
+body{--edge:4vw}
+body:before,body:after{background-size:850% auto}
+body:before{background-position:9% top}
+body:after{background-position:91% top}
+main.wrap{padding:18px 12px}
+h1{font-size:clamp(2rem,10vw,3.8rem)}
+.seasons button{padding:8px 4px}
+}
 </style>
 </head>
 <body>
