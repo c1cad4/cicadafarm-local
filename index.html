@@ -12,7 +12,24 @@
 <script defer="" src="map.js"></script>
 <script defer="" src="app.js"></script>
 <script defer="" src="seasons-music.js"></script>
-<meta content="Цикада Ферма — семейное хозяйство" property="og:title"/><meta content="website" property="og:type"/><meta content="История фермы, природа, пасека и наше хозяйство." property="og:description"/><link href="https://c1cad4.github.io/cicadafarm-local/" rel="canonical"/></head>
+<meta content="Цикада Ферма — семейное хозяйство" property="og:title"/><meta content="website" property="og:type"/><meta content="История фермы, природа, пасека и наше хозяйство." property="og:description"/><link href="https://c1cad4.github.io/cicadafarm-local/" rel="canonical"/><style>
+.hero .farm-links{display:grid;grid-template-columns:1.55fr 1fr .94fr 1.06fr;gap:12px;max-width:925px}
+.farm-links .farm-invite{display:flex;align-items:center;justify-content:center;gap:9px;min-height:74px;padding:12px 9px;border-radius:10px;border:1px solid #d5ad68;box-shadow:inset 0 0 0 3px #162d25,inset 0 0 0 4px #d5ad6877,0 4px 10px #0004;color:#fff4d9;background:linear-gradient(#2c473c,#112820);text-decoration:none;font:600 16px/1.2 Georgia,serif;text-align:center;cursor:pointer}
+.farm-invite svg,.farm-links #hero-music:before{color:#f5ce85;flex:none}
+.farm-links #hero-music:before{content:'♫';font:25px Georgia}
+.farm-links .kitchen-invite{color:#571d10;background:linear-gradient(110deg,#ffdfa0,#f6bd60);border-color:#ffe8b6;box-shadow:inset 0 0 0 3px #f6c575,inset 0 0 0 4px #9a421c,0 4px 14px #150b0466;font-size:21px;text-align:left;position:relative}
+.kitchen-invite svg{color:#8f2d13;width:35px;height:35px}
+.kitchen-invite:before,.kitchen-invite:after{content:'';position:absolute;left:34%;right:34%;top:1px;height:7px;background:repeating-conic-gradient(from 45deg,#922f13 0 25%,#f8cb80 0 50%) center/7px 7px}
+.kitchen-invite:after{top:auto;bottom:1px}
+.kitchen-invite .kitchen-hint{display:block;font:600 12px/1.4 system-ui,sans-serif;margin-top:3px;letter-spacing:0}
+.go-kitchen{font-size:23px}
+.farm-links .farm-invite:hover{filter:brightness(1.13);border-color:#fff1b7}
+.farm-links .farm-invite:focus-visible{outline:3px solid #fff4bc;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.farm-invite{transition:transform .2s,filter .2s}.farm-invite:hover{transform:translateY(-3px)}}
+@media(max-width:1060px){.hero .farm-links{grid-template-columns:repeat(3,1fr);max-width:680px}.farm-links .kitchen-invite{grid-column:1/-1;gap:16px}.farm-links .farm-invite:not(.kitchen-invite){min-height:56px}}
+@media(max-width:620px){.hero .farm-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.farm-links #hero-music{grid-column:1/-1}.farm-links .farm-invite{font-size:15px;gap:6px}.farm-links .kitchen-invite{font-size:20px}.kitchen-invite .kitchen-hint{font-size:11px}}
+</style>
+</head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header" id="top">
@@ -31,7 +48,14 @@
 <p class="eyebrow"><span class="line"></span> Семейная ферма <span class="hero-season" hidden="" id="season-label"></span></p>
 <h1 id="welcome">Добро пожаловать<br/>на <em>ферму «Цикада»</em></h1>
 <p class="hero-lead">Мы вернулись в родные места, начали с огорода и нескольких кур. Теперь развиваем семейное хозяйство в Приморье: выращиваем урожай, заботимся о животных и пчёлах. Хотим, чтобы у соседей было больше свежих местных продуктов по доступным ценам.</p>
-<div class="actions"><a class="button button-honey" href="#farm-map">Посмотреть карту</a><a class="button button-glass" href="#story">Наша история</a><button aria-controls="farm-audio" class="button button-glass" id="hero-music" type="button">Включить музыку</button><a class="button button-glass" href="eggs/">Покупателям яиц</a></div>
+<div class="actions farm-links">
+<a class="farm-invite kitchen-invite" href="eggs/">
+<svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19h26l-4 9H7zM5 23h22M10 19l2 9m4-9v9m6-9-2 9M6 19C1 8 11 4 14 16M11 11C13-1 22 3 21 12M18 19C19 7 30 6 26 19"/><path d="m13 23 3-3 3 3-3 3z" fill="currentColor"/></svg>
+<span>Покупателям яиц<span class="kitchen-hint">18 рецептов и калькулятор порций</span></span><span aria-hidden="true" class="go-kitchen">→</span></a>
+<a class="farm-invite" href="#farm-map"><svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M11 9 3 6v19l9 3 8-4 9 3V8l-6-2M12 19v9m8-9v5M22 9c0 4-6 10-6 10S10 13 10 9a6 6 0 1 1 12 0Z"/><circle cx="16" cy="9" r="2"/></svg>Посмотреть карту</a>
+<a class="farm-invite" href="#story"><svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 9Q10 5 3 6v19q7-1 13 3 6-4 13-3V6q-7-1-13 3v19M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg>Наша история</a>
+<button aria-controls="farm-audio" class="farm-invite" id="hero-music" type="button">Включить музыку</button>
+</div>
 </div>
 <div class="hero-season-tools">
 <label for="hero-season-select">Сезон</label>
