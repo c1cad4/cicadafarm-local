@@ -39,8 +39,8 @@
 .site-header nav a:hover,.site-header nav a:focus-visible{color:#ffd47c;text-decoration:none}
 .site-header nav a:after{content:"";position:absolute;inset:auto 10% 3px;height:2px;background:#edc47b;transform:scaleX(0);transition:transform .2s}
 .site-header nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
-.site-header nav a[href="eggs/"]{color:#ffda8b}
-.site-header nav a[href="eggs/"]:before{content:"";display:inline-block;width:10px;height:14px;border:1.5px solid currentColor;border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;margin-right:6px;vertical-align:-1px}
+.site-header nav a[href="#shop"]{color:#ffda8b}
+.site-header nav a[href="#shop"]:before{content:"";display:inline-block;width:10px;height:14px;border:1.5px solid currentColor;border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;margin-right:6px;vertical-align:-1px}
 .site-header .header-cta{font:700 17px Georgia,serif;background:linear-gradient(#ffde98,#edb560);color:#58200f;border:1px solid #ffe6ad;border-radius:9px;box-shadow:inset 0 0 0 3px #f6c575,inset 0 0 0 4px #953c22;gap:8px}
 .site-header .header-cta:before{content:"♥";color:#952e1a}
 .site-header .header-cta:hover{filter:brightness(1.12)}
@@ -78,6 +78,12 @@
 #goal-fields{border-top:1px solid #c28a49;padding-top:18px;margin-top:12px}
 @media(max-width:850px){.aid-grid,.aid-stats{grid-template-columns:1fr;gap:14px}.aid-stats>div{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}.aid-stats{padding:12px;font-size:14px}.aid-stats b{font-size:20px;margin:0}}
 @media(max-width:520px){#support.shell{width:calc(100% - 16px)}.aid table{font-size:clamp(11px,3.3vw,15px)}.aid :is(td,th){padding:7px 1px}.aid article.aid-body{padding:10px}}
+.stall{display:grid;grid-template-columns:30% 1fr 170px;align-items:center;gap:26px;border:4px double #b18444;border-radius:16px;overflow:hidden;background:linear-gradient(#ffe5b6ed,#f8da9bea),url(eggs/linen.webp) center/170%;color:#302316}
+.stall>img{width:100%;height:100%;max-height:420px;object-fit:cover}
+.stall>div{padding-block:26px}.stall .button{margin:4px 0}
+.stall aside{text-align:center;padding-right:24px;font-weight:600}.stall aside img{display:block;width:100%;height:auto;margin:0 auto 10px}
+@media(max-width:890px){.stall{grid-template-columns:32% 1fr;padding-right:14px}.stall aside{display:none}}
+@media(max-width:640px){.stall{grid-template-columns:1fr;padding:0;gap:0}.stall>img{height:200px}.stall>div{padding:18px}}
 </style>
 </head>
 <body>
@@ -87,7 +93,7 @@
 <a class="brand" href="#top"><img alt="" height="45" src="assets/mark.png" width="45"/><span>Цикада<span> Ферма</span><small>Семейное хозяйство</small></span></a>
 <nav aria-label="Разделы сайта">
 <a href="#farm-map">Карта</a><a href="#story">История</a><a href="#plans">Планы</a><a href="#visit">В гости</a>
-<a href="eggs/">Наши яйца</a><a href="#contacts">Контакты</a></nav>
+<a href="#shop">Лавка</a><a href="#contacts">Контакты</a></nav>
 <a class="button button-green header-cta" href="#support">Поддержать</a>
 </div>
 </header>
@@ -101,7 +107,7 @@
 <div class="actions farm-links">
 <a class="farm-invite kitchen-invite" href="eggs/">
 <svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19h26l-4 9H7zM5 23h22M10 19l2 9m4-9v9m6-9-2 9M6 19C1 8 11 4 14 16M11 11C13-1 22 3 21 12M18 19C19 7 30 6 26 19"/><path d="m13 23 3-3 3 3-3 3z" fill="currentColor"/></svg>
-<span>Покупателям яиц<span class="kitchen-hint">18 рецептов и калькулятор порций</span></span><span aria-hidden="true" class="go-kitchen">→</span></a>
+<span>Покупателям яиц<span class="kitchen-hint">Заказ · 18 рецептов · Состав</span></span><span aria-hidden="true" class="go-kitchen">→</span></a>
 <a class="farm-invite" href="#farm-map"><svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M11 9 3 6v19l9 3 8-4 9 3V8l-6-2M12 19v9m8-9v5M22 9c0 4-6 10-6 10S10 13 10 9a6 6 0 1 1 12 0Z"/><circle cx="16" cy="9" r="2"/></svg>Посмотреть карту</a>
 <a class="farm-invite" href="#story"><svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 9Q10 5 3 6v19q7-1 13 3 6-4 13-3V6q-7-1-13 3v19M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg>Наша история</a>
 <button aria-controls="farm-audio" class="farm-invite" id="hero-music" type="button">Включить музыку</button>
@@ -151,6 +157,13 @@
 <div><strong>3 200+</strong><span>дубов посадили за два года</span></div>
 </div>
 </div>
+<section class="shell section" id="shop" aria-labelledby="shop-title">
+<div class="stall"><img src="assets/photo-story/egg.webp" alt="Яйцо из нашего курятника" loading="lazy">
+<div><p class="eyebrow">Фермерская лавка · Пластун</p><h2 id="shop-title">Домашние яйца</h2>
+<p><strong>210 ₽ за десяток.</strong> Выберите, сколько десятков отложить. Мы уточним наличие и договоримся, когда вам удобно забрать яйца.</p>
+<a class="button button-honey" href="eggs/#booking">Рассчитать заказ</a> <a class="button button-green" href="eggs/#kitchen">18 рецептов</a></div>
+<aside><a href="eggs/"><img src="eggs/farm-qr.svg" alt="Перейти на страницу яиц"/></a><a href="eggs/farm-qr.svg" download>Скачать QR-код</a></aside></div>
+</section>
 <section class="shell section" id="farm-map">
 <div class="section-head"><div><p class="eyebrow"><span class="line"></span> Прогулка по хозяйству</p><h2>Карта фермы</h2></div><p>Загляните в разные уголки фермы: от огорода и пасеки до проектов, которые мы хотим воплотить.</p></div>
 <div class="map-layout">

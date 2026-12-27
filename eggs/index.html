@@ -133,6 +133,12 @@ section,details{scroll-margin-top:60px}
 #backDish:not([hidden]){display:inline-block;margin-bottom:12px}
 [hidden]{display:none!important}
 @media(max-width:800px){.pick{grid-template-columns:1fr 1.25fr;font-size:13px}.pick label:first-child{grid-column:1/-1}.pick select{font-size:14px;padding:4px}}
+.extras,.counter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.counter{justify-content:space-between;font: bold clamp(18px,4vw,32px) Georgia;color:#ffd992;margin-bottom:16px}
+.extras button,.saveDish,.order button,#booking .order a.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#ffe0a2;color:#612912;border:1px solid #995327;border-radius:9px;padding:9px 13px;font:600 15px system-ui;cursor:pointer;text-decoration:none}
+.saveDish{display:flex;margin-top:16px}.counter button{font-size:24px;width:46px}.order button:disabled{opacity:.5}
+.extras button[aria-pressed=true],.saveDish[aria-pressed=true]{background:#7c2d18;color:#fff4d2}
+#draft{overflow-wrap:anywhere;user-select:all}#pickup{font:16px system-ui}#booking .order a.button{margin:6px 0}
 </style>
 </head>
 <body>
@@ -143,7 +149,7 @@ section,details{scroll-margin-top:60px}
       <div class="intro">
         <h1 id="welcome">Приятного<br><span>аппетита!</span></h1>
         <p>Спасибо, что выбрали яйца нашей фермы. Мы семейное хозяйство. Сами построили курятник, ухаживаем за птицей и собираем яйца.</p>
-        <a class="button" href="#kitchen">Выбрать рецепт</a> <a href="#portion">Рассчитать порцию</a>
+        <a class="button" href="#kitchen">Выбрать рецепт</a> <a href="#booking">Заказать яйца</a>
       </div>
       <figure class="view">
 <div id="yard"><canvas width="768" height="512" aria-label="Куры гуляют на солнечном дворе у родника"></canvas></div>
@@ -244,7 +250,7 @@ requestAnimationFrame(frame)
 <small>01　/　Кухня Цикады</small>
 <h2>18 рецептов из одних яиц</h2>
 <p>Все блюда готовятся без соли, масла и молока. Для сковороды важно хорошее антипригарное покрытие.</p>
-<p class="note">Иллюстрации блюд созданы с помощью ИИ. Нажмите на фото, чтобы открыть рецепт.</p><div class="pick">
+<p class="note">Иллюстрации блюд созданы с помощью ИИ. Нажмите на фото, чтобы открыть рецепт.</p><div class="extras"><button id="today">Рецепт дня</button><button id="randomDish">Наугад</button><button id="liked" aria-pressed="false">Избранное</button></div><div id="saveNote" role="status"></div><div class="pick">
 <label>Поиск по рецептам<input type="search" id="query" placeholder="Например, рулет"></label>
 <label>Количество яиц<select id="qty"><option value="">Любое</option><option value="2">2 яйца</option><option value="3">3 яйца</option><option value="4">4 яйца</option></select></label>
 <label>Порядок<select id="sort"><option value="fast">Сначала быстрые</option><option value="new">Сначала новые</option><option value="az">По названию</option></select></label>
@@ -303,14 +309,23 @@ const dishes=[
 ['Деревенский завтрак','Глазунья под крышкой',2,8,'Крышка удержит пар и поможет прогреть желтки сверху.','Разбейте яйца по одному в чашку и перенесите на чуть тёплую антипригарную сковороду.','Подержите на слабом огне, пока края не побелеют. Накройте крышкой.','Через 5 минут проверьте середину. Когда белок и желток станут плотными, снимите широкой лопаткой.']];
 const methods=['Все','Сковорода','Духовка','На пару','Варка'];
 const kinds=[1,1,4,2,3,4,3,1,1,1,1,2,1,1,2,4,4,1];
-let method=0,limit=6;
+let method=0,limit=6,likedOnly=false;
+let fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem('farm.likes')||'[]'))}catch{}
+function showDish(index){
+ byId('reset').click();byId('sort').value='new';limit=dishes.length;filterMenu(false);
+ const card=cards[index].card;card.open=true;card.querySelector('summary').focus({preventScroll:true});card.scrollIntoView({block:'start'});
+}
+byId('today').onclick=()=>showDish(Math.floor((Date.now()+36000000)/86400000)%dishes.length);
+byId('randomDish').onclick=()=>showDish(Math.floor(Math.random()*dishes.length));
+byId('liked').onclick=()=>{likedOnly=!likedOnly;filterMenu()};
 const cards=[],norm=x=>x.toLowerCase().replaceAll('ё','е').trim();
 function filterMenu(reset=true){
  if(reset)limit=6;
  const q=norm(byId('query').value),qty=byId('qty').value,sort=byId('sort').value;
- const matches=cards.filter(({idx})=>{
+ byId("liked").setAttribute("aria-pressed",String(likedOnly));byId("liked").textContent="Избранное · "+fav.size;const matches=cards.filter(({idx})=>{
  const [country,title,count]=dishes[idx];
- return (!method||method===kinds[idx])&&(!qty||Number(qty)===count)&&norm(country+' '+title+' '+methods[kinds[idx]]).includes(q);
+ return (!likedOnly||fav.has(title))&&(!method||method===kinds[idx])&&(!qty||Number(qty)===count)&&norm(country+' '+title+' '+methods[kinds[idx]]).includes(q);
  });
  if(sort==='fast')matches.sort((a,b)=>dishes[a.idx][3]-dishes[b.idx][3]);
  if(sort==='az')matches.sort((a,b)=>dishes[a.idx][1].localeCompare(dishes[b.idx][1],'ru'));
@@ -330,7 +345,7 @@ methods.forEach((name,i)=>{
  byId('methods').append(btn);
 });
 byId('query').oninput=byId('qty').onchange=byId('sort').onchange=()=>filterMenu();
-byId('reset').onclick=()=>{method=0;byId('query').value=byId('qty').value='';byId('sort').value='fast';filterMenu()};
+byId('reset').onclick=()=>{likedOnly=false;method=0;byId('query').value=byId('qty').value='';byId('sort').value='fast';filterMenu()};
 byId('more').onclick=()=>{
  const next=limit;limit+=6;filterMenu(false);
  byId('recipes').children[next].querySelector('summary').focus();
@@ -343,6 +358,12 @@ for(const [country,title,count,time,desc,...steps] of dishes){
  if(idx<9)card.querySelector('.plate').style.backgroundImage='url(more.webp)';
  card.querySelector('a').onclick=()=>{pcs.value=String(count);calculate(pcs);
  const link=byId('backDish');link.href='#'+card.id;link.hidden=false;link.textContent='↑ К рецепту «'+title+'»'};
+ const star=document.createElement('button');star.className='saveDish';
+ const paint=()=>{star.textContent=fav.has(title)?'♥ В избранном':'♡ В избранное';star.setAttribute('aria-pressed',String(fav.has(title)))};
+ star.onclick=()=>{if(fav.has(title))fav.delete(title);else fav.add(title);paint();
+ try{localStorage.setItem('farm.likes',JSON.stringify([...fav]))}catch{byId('saveNote').textContent='Избранное доступно до закрытия страницы.'}
+ byId('liked').textContent='Избранное · '+fav.size;if(likedOnly)filterMenu(false)};
+ paint();card.append(star);
  cards.push({idx,card});
 }
 filterMenu();
@@ -351,8 +372,32 @@ filterMenu();
       <p>Ферма выросла из первых грядок и небольшого курятника. Сегодня здесь есть огород, птица, козы и пасека. Мы учимся и развиваем хозяйство шаг за шагом.</p>
       <a href="../">На главную страницу фермы</a>
     </section>
-  <section class="history" id="booking"><small>04　/　Контакты</small><h2>Бронирование яиц</h2><p>Уточните наличие и договоритесь о получении по телефону.</p><div class="farm-contacts"><a href="tel:+79242364554">+7 (924) 236-45-54</a><a href="tel:+79144048883">+7 (914) 404-88-83</a><a href="tel:+79502829333">+7 (950) 282-93-33</a></div></section>
+  <section class="history" id="booking"><small>04　/　Лавка · Пластун</small><h2>Сколько яиц отложить?</h2>
+<p>210 ₽ за десяток. Наличие и время получения подтвердим по телефону.</p>
+<div class="panel order"><div class="counter"><button id="minus" aria-label="Убрать десяток">−</button><output id="orderTotal" aria-live="polite"></output><button id="plus" aria-label="Добавить десяток">+</button></div>
+<label>Когда удобно забрать? <input id="pickup" placeholder="Например, завтра после обеда" maxlength="80"></label>
+<p id="draft"></p><button id="copyOrder">Скопировать заявку</button> <a class="button" id="smsOrder" href="sms:+79242364554">Открыть СМС</a>
+<span id="copyStatus" role="status"></span></div><p>Отправьте заявку по СМС или позвоните. Бронь действует после ответа фермы.</p><div class="farm-contacts"><a href="tel:+79242364554">+7 (924) 236-45-54</a><a href="tel:+79144048883">+7 (914) 404-88-83</a><a href="tel:+79502829333">+7 (950) 282-93-33</a></div></section>
   </main>
   <footer><div class="wrap">Цикада Ферма <a href="#top" style="float:right;color:inherit">Наверх ↑</a></div></footer>
-</body>
+<script>
+(()=>{
+let packs=1;
+function refresh(){
+ const qty=packs*10,total=packs*210;
+ byId('minus').disabled=packs===1;byId('plus').disabled=packs===100;
+ byId('orderTotal').textContent=qty+' шт. · '+total.toLocaleString('ru-RU')+' ₽';
+ const when=byId('pickup').value.trim();
+ const draft='Здравствуйте! Можно отложить '+qty+' куриных яиц в Пластуне на сумму '+total+' ₽?'+(when?' Удобно забрать — '+when+'.':'')+' Подскажите, пожалуйста, итоговую цену и место встречи.';
+ byId('draft').textContent=draft;
+ byId('smsOrder').href='sms:+79242364554?body='+encodeURIComponent(draft);
+ byId('copyStatus').textContent='';
+}
+byId('minus').onclick=()=>{packs=Math.max(1,packs-1);refresh()};
+byId('plus').onclick=()=>{packs=Math.min(100,packs+1);refresh()};
+byId('pickup').oninput=refresh;
+byId('copyOrder').onclick=async()=>{try{await navigator.clipboard.writeText(byId('draft').textContent);byId('copyStatus').textContent=' Текст скопирован.'}catch{byId('copyStatus').textContent=' Выделите текст заявки и скопируйте вручную.'}};
+refresh()
+})();
+</script></body>
 </html>
