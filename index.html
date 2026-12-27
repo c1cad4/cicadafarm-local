@@ -58,6 +58,26 @@
 .site-header .brand small{font-size:8px;letter-spacing:.05em}
 }
 @media(max-width:365px){.site-header .header-cta:before{display:none}.site-header .brand img{width:30px;height:30px}.site-header nav a{font-size:14px}}
+#support .aid{padding:clamp(14px,3vw,40px);border:1px solid #bd8846;border-radius:18px;background:linear-gradient(#ffebbded,#f8dfadee),url(eggs/linen.webp) center top/170% auto;color:#312615}
+.aid-grid,.aid-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+.aid-stats{grid-template-columns:repeat(3,1fr);background:#19392f;color:#fff4d8;padding:22px;border-radius:12px;border:4px double #ebb964;text-align:center}
+.aid-stats b,.aid-body strong{display:block;color:#ffda8f;font:700 clamp(22px,2.4vw,36px) Georgia,serif;margin-top:6px}
+.aid-grid article{display:flex;flex-direction:column;background:#fff2d6;border:1px solid #c28a49;border-radius:14px;overflow:hidden;scroll-margin-top:6rem}
+.aid-grid img{display:block;width:100%;height:clamp(240px,28vw,380px);object-fit:contain;background:#f0e7d4}
+.aid-body{display:flex;flex-direction:column;flex:1;padding:clamp(14px,2vw,26px);gap:12px}
+.aid-body strong{color:#812f1c;margin-top:auto}
+.aid-body small{font-weight:bold;letter-spacing:.1em;color:#85321d;text-transform:uppercase}
+.aid-body p,.aid-body h3,.aid-body ul{margin:0}
+.aid-body ul{padding-left:20px}.aid-body li{margin-bottom:10px}
+.aid-note{font-size:.89rem;color:#624629}
+.aid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.aid :is(td,th){padding:6px 3px;text-align:right;border-bottom:1px solid #dac39c}
+.aid :is(td,th):first-child,.aid :is(td,th):nth-child(2){text-align:left}
+.aid tfoot{color:#842f1a;font-weight:bold}
+.aid summary{cursor:pointer;font-weight:bold}
+#goal-fields{border-top:1px solid #c28a49;padding-top:18px;margin-top:12px}
+@media(max-width:850px){.aid-grid,.aid-stats{grid-template-columns:1fr;gap:14px}.aid-stats>div{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}.aid-stats{padding:12px;font-size:14px}.aid-stats b{font-size:20px;margin:0}}
+@media(max-width:520px){#support.shell{width:calc(100% - 16px)}.aid table{font-size:clamp(11px,3.3vw,15px)}.aid :is(td,th){padding:7px 1px}.aid article.aid-body{padding:10px}}
 </style>
 </head>
 <body>
@@ -350,10 +370,42 @@
 <article><span aria-hidden="true">01</span><div><h3>Чистое побережье</h3><p>Каждый год мы участвуем в очистке морского дна от мусора, а примерно три раза в год убираем прибрежную территорию. Делаем это по собственной инициативе, в свободное от фермерских забот время.</p><p>Нам хочется, чтобы дети могли гулять по чистому берегу, купаться в море и знакомиться с красотой подводного мира.</p></div></article>
 <article><span aria-hidden="true">02</span><div><h3>Присоединяйтесь к нам!</h3><p>Будем рады всем, кто хочет помочь в уборке побережья. Дату и время согласуем заранее. Подводные работы проводятся отдельно, подготовленными участниками.</p><p>Не обязательно делать что-то великое. Иногда достаточно собрать оставленный кем-то мусор, чтобы наш общий дом стал немного чище.</p></div></article>
 </div></div></section>
-<section class="shell section" id="support">
-<div class="section-head"><div><p class="eyebrow"><span class="line"></span> Помочь хозяйству расти</p><h2>Поддержать ферму</h2></div><p>Поддержка поможет приобрести оборудование и освоить новые поля. Наша цель — уменьшать зависимость от покупных кормов и сторонней техники, чтобы местные продукты оставались доступными. В перспективе хотим создать условия для социальных цен и скидок пенсионерам.</p></div>
-<div class="support-goals"><article class="support-card" id="goal-tractor"><p class="eyebrow">Цель 01 · Планируем</p><h3>Трактор и навесное оборудование</h3><p>Для распашки новых полей, подготовки почвы и посева кукурузы, картофеля и фацелии.</p><p class="goal-benefit"><strong>Польза:</strong> больше собственных культур и медоносов, меньше затрат на сторонние полевые работы.</p></article><article class="support-card" id="goal-granulator"><p class="eyebrow">Цель 02 · Планируем</p><h3>Гранулятор кормов</h3><p>Для производства гранулированных кормов из подходящего сырья с соблюдением требований к питанию животных.</p><p class="goal-benefit"><strong>Польза:</strong> возможность снизить себестоимость кормов и сдерживать цены на продукцию.</p></article><article class="support-card" id="goal-fields"><p class="eyebrow">Цель 03 · Планируем</p><h3>Расширение посевных площадей</h3><p>Подготовка новых участков, семена, уход за посевами и развитие необходимой инфраструктуры.</p><p class="goal-benefit"><strong>Польза:</strong> больше урожая, кормовой базы и цветущих полей для пчёл.</p></article></div><div class="support-layout support-bottom"><div class="support-card"><h3>Как поддержать развитие</h3><p>Публичный способ поддержки пока не подключён. После его согласования здесь появится информация о доступных вариантах. До этого момента сбор через сайт не проводится.</p></div><div class="funds"><h3>Прозрачность расходов</h3><p>Будем публиковать цели, стоимость оборудования, фактические поступления и расходы, даты закупок и результаты работ без личных данных участников.</p><details><summary>Отчёт о расходах</summary><p>Подтверждённые суммы и документы пока не опубликованы. Целевые бюджеты будут определены после выбора оборудования и оценки стоимости работ.</p></details></div></div>
-</section>
+<section class="shell section" id="support"><div class="aid">
+<p class="eyebrow">Всем миром · Цикада Ферма</p>
+<h2>Поддержать ферму</h2>
+<p>Хотим сами готовить корм для птицы и обрабатывать больше земли. Помочь можно деньгами или материалами, которые ещё послужат в хозяйстве.</p>
+<div class="aid-stats"><div>Собрано вместе<b id="aid-sum">525 ₽</b></div><div>Бюджет на технику<b id="aid-budget">1 359 500 ₽</b></div><div>Осталось собрать<b id="aid-left">1 358 975 ₽</b></div></div>
+<p class="aid-note">Считаем только две покупки. Доставку в Пластун, семена и полевые работы в бюджет пока не включали. Цены продавцов могут измениться.</p>
+<div class="aid-grid">
+<article id="goal-granulator"><a href="assets/farm-granulator.webp" target="_blank" rel="noopener"><img src="assets/farm-granulator.webp" alt="Гранулятор КИЭ-4ПРО — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 01</small><h3>Гранулятор КИЭ-4ПРО</h3><p>Будем перерабатывать подготовленное зерно в гранулы для птицы. Так сможем делать корм небольшими партиями прямо на ферме.</p><strong data-cost="60500">60 500 ₽</strong><p class="aid-note">Цена в магазине «ТД Посад»</p><a class="button button-green" href="https://www.tdposad.ru/sadovaya-tehnika/granulyatory/granulyator-kie-4pro/" target="_blank" rel="noopener noreferrer">Посмотреть гранулятор ↗</a></div></article><article id="goal-tractor"><a href="assets/farm-tractor.jpg" target="_blank" rel="noopener"><img src="assets/farm-tractor.jpg" alt="Трактор Yanmar с погрузчиком — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 02</small><h3>Трактор Yanmar с погрузчиком</h3><p>Фрезой подготовим землю под посев, а ковшом сможем перевозить грунт и расчищать снег. На фото показан пример нужной комплектации.</p><strong data-cost="1299000">1 299 000 ₽</strong><p class="aid-note">Ориентир по объявлению о Yanmar RS 300 с фрезой и погрузчиком</p><a class="button button-green" href="https://ru.sellbuy.zone/physical_product/2900380-yaponskiy-minitraktor-yanmar-rs-300-s-kabinoy-i-pogruzchikom.html" target="_blank" rel="noopener noreferrer">Сравнить с Yanmar RS 300 ↗</a></div></article>
+</div>
+<div class="aid-grid">
+<article class="aid-body"><h3>Кто сколько смог</h3><p>Спасибо за каждый вклад. Суммы вносим вручную, имена не публикуем.</p>
+<table><thead><tr><th>№</th><th>Участник</th><th>Вклад</th><th>Накоплено</th></tr></thead><tbody id="aid-log"></tbody><tfoot><tr><th colspan="3">Всего собрано</th><td id="aid-total">525 ₽</td></tr></tfoot></table>
+<p class="aid-note">Прочерк означает свободную строку. Накоплено по списку взносов, до вычета расходов.</p></article>
+<article class="aid-body"><h3>Примем в дар</h3><p>Если после ремонта или разбора постройки у вас остались пригодные материалы, мы найдём им применение.</p>
+<ul><li><b>Дерево</b> — старые доски, брус, рейки и фанера без гнили.</li><li><b>Металл</b> — трубы, уголки, профиль, листовой металл и сетка.</li><li><b>Для построек</b> — кровельные листы, целые окна, двери и крепёж.</li></ul>
+<p>Пожалуйста, позвоните до поездки. Расскажите, что есть, сколько и где забрать. Вместе решим, как передать материалы.</p>
+<a class="button button-honey" href="tel:+79242364554">Позвонить на ферму</a>
+<div id="goal-fields"><h3>Новые поля</h3><p>Здесь планируем сеять кукурузу, картофель и фацелию для пчёл. Смету на освоение земли опубликуем отдельно.</p></div></article>
+</div>
+<details><summary>Как помочь деньгами и посмотреть расходы</summary><p>Сайт пока не принимает платежи. Чтобы обсудить помощь, <a href="#contacts">свяжитесь с нами</a>. Материалы учитываем отдельно от денег. Отчёт о покупках пока не опубликован.</p></details>
+</div>
+<script>
+(()=>{
+ const gifts=[10,75,400,10,30];
+ const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+ const budget=[...document.querySelectorAll('#support [data-cost]')].reduce((a,e)=>a+Number(e.dataset.cost),0);
+ let sum=0;
+ const log=document.getElementById('aid-log');
+ for(let i=0;i<Math.max(10,gifts.length);i++){
+  const gift=gifts[i],row=log.insertRow();
+  sum+=gift??0;
+  [i+1,gift?'Без имени':'—',gift?rub(gift):'—',gift?rub(sum):'—'].forEach(value=>row.insertCell().textContent=value);
+ }
+ for(const [id,value] of Object.entries({sum,total:sum,budget,left:Math.max(0,budget-sum)}))document.getElementById('aid-'+id).textContent=rub(value);
+})();
+</script></section>
 </main>
 <footer class="footer"><div class="shell footer-layout">
 <a class="brand" href="#top"><img alt="" height="45" src="assets/mark.png" width="45"/><span>Цикада Ферма<small>Семейное хозяйство</small></span></a>
