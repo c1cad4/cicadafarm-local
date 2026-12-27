@@ -1,0 +1,211 @@
+/* Flax, wood, honey and the stitched border shared by the farm pages. */
+:root{--clay:#87341d;--pine:#15382c;--oat:#ffefcd;--flax:linear-gradient(110deg,#fff1d3f5,#f7dfb3ed),url("eggs/linen.webp") center/cover;--rim:4px double #b28243}
+:where(main section,main article,main h3,.album-index){scroll-margin-top:18px}
+main>.shell.section{padding-block:clamp(25px,4vw,60px)}
+main>.shell.section>.section-head{border-left:4px solid var(--clay);background:var(--flax);margin-bottom:20px;align-items:center}
+.section-head h2,#support h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+main>.shell.section>.section-head p:last-child{color:#4b442f}
+.section-head .eyebrow,.log-cards :is(time,span),.field-kicker{color:var(--clay);font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:bold}
+.hero{padding-bottom:7rem}
+.hero-season-tools{background:#10241de0;border:1px solid #e7c79375;border-radius:10px;padding:8px 14px;display:grid;grid-template-columns:repeat(2,auto minmax(0,1fr));gap:4px 10px;justify-items:end}
+.hero-season-tools select{width:100%;border-color:#e8bc70;color:#ffe4ad}
+.hero-season-tools .hero-credit{grid-column:1/-1;text-underline-offset:.25em;font-size:.82rem}
+.hero[data-weather]:not([data-weather="season"]) .season-effects{display:none}
+.sky,.sky>div{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.sky{transition:background .8s}
+.hero[data-light="night"] .sky{background:linear-gradient(#04122eb8,#0b22343b 69%,#05193655)}
+.hero[data-light="dusk"] .sky{background:radial-gradient(ellipse at 86% 20%,#ffc5689e,transparent 23%),linear-gradient(190deg,#b65b515e,transparent 46%)}
+.hero[data-light="dawn"] .sky{background:radial-gradient(ellipse at 75% 16%,#ffeaae99,transparent 24%),linear-gradient(#f9ac8047,transparent 54%)}
+.hero[data-light="day"] .sky{background:radial-gradient(circle at 86% 13%,#fff5b74d,transparent 24%)}
+.hero[data-light="night"]:is([data-weather="none"],[data-weather="season"],[data-weather="night"]) .stars{
+  height:42%;background-image:radial-gradient(1.6px 1.6px at 40px 18px,#fff,transparent),radial-gradient(1px 1px at 13px 36px,#ffeeb7,transparent),radial-gradient(2px 2px at 47px 11px,#fdfdda,transparent);
+  background-size:87px 61px,57px 53px,197px 89px;mask-image:linear-gradient(#000 12%,transparent);animation:glow 6s infinite alternate}
+.hero[data-weather="fog"] .mist,.hero[data-weather="cloud"] .mist{inset:-10% -30%;background:radial-gradient(ellipse at 64% 41%,#c9d6d575,transparent 41%),radial-gradient(ellipse at 84% 78%,#f0e2d38a,transparent 37%);animation:mist 26s linear infinite alternate}
+.hero[data-weather="cloud"] .mist{opacity:.42;top:-50%}
+:is([data-weather="rain"],[data-weather="snow"]) .weather-layer i{display:block;position:absolute;left:var(--x);top:-24px;animation:fall calc(var(--speed)*1s) linear var(--delay) infinite;background:#d6e9ff88;width:1px;height:20px}
+[data-weather="snow"] .weather-layer i{animation-name:flakes;animation-duration:calc(10s * var(--speed));width:calc(5px * var(--speed));height:auto;aspect-ratio:1;border-radius:50%;background:#fafbffdb}
+@keyframes fall{from{transform:rotate(12deg)}to{transform:translate(-170px,1100px) rotate(12deg)}}
+@keyframes flakes{0%{transform:translate(0,0)}45%{transform:translate(-64px,460px)}100%{transform:translate(-14px,1100px)}}
+@keyframes mist{from{transform:translateX(-11%)}to{transform:translateX(10%)}}
+@keyframes glow{to{opacity:.5}}
+.paths{color:#ffe0a2;background:linear-gradient(90deg,#561f17,#813520,#591d15);border-block:3px double #dda65a}
+.paths>div{display:grid;grid-template-columns:repeat(6,1fr)}
+.paths a{text-decoration:none;text-align:center;padding:17px 0;position:relative;font:600 clamp(1rem,1.55vw,1.2rem)/1.22 var(--serif)}
+.paths a+a:before{content:'◆';color:#e2af6c;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font-size:10px}
+.paths a:hover,.paths a:focus-visible{background:#401c17;color:#fff4d1}
+.almanac,.map-info,.map-frame,.yard-game,.log-cards article,.photo-chapter,.book-board{border:var(--rim);border-radius:16px;background:var(--flax);overflow:hidden}
+.almanac{margin-top:clamp(22px,4vw,52px)}
+.day-card{display:grid;grid-template-columns:1.45fr 1fr 1fr;align-items:center;gap:4%;padding:clamp(16px,3vw,34px);color:#fff3d4;background:linear-gradient(115deg,#11342a,#24503e 66%,#173a2c)}
+.day-card h2{font-size:clamp(1.75rem,3.4vw,2.95rem);margin:.35em 0;letter-spacing:-.03em}
+.day-card .eyebrow{color:#f3cc89;line-height:1.4;font-size:.8rem;letter-spacing:.09em}
+.clock-line,#weather-value{font-size:1.1rem}
+#local-clock{color:#ffdc91;font:600 1.5rem var(--serif);font-variant-numeric:tabular-nums}
+.sun-dial svg{width:100%;display:block}
+.sun-dial p{display:flex;justify-content:space-between;font-size:.92em;gap:12px}
+.sun-dial b{color:#ffe5aa}
+.forecast{padding-left:12%;border-left:1px solid #e7c48169}
+#weather-value{margin-top:7px;font-weight:bold}
+.forecast small,.forecast button{color:#ffe5ad}
+.forecast button,#yard-reset{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:.88rem}
+.census{display:grid;grid-template-columns:repeat(4,1fr);padding-block:20px;text-align:center}
+.census>*{display:grid;text-decoration:none;padding:6px;align-content:start;gap:4px}
+.census>*+*{border-left:1px solid #b9864778}
+.census b{color:var(--pine);font:600 clamp(20px,2.15vw,31px)/1.14 var(--serif)}
+.census span{color:#67462a;font-size:.9rem}
+.census a:hover b{color:var(--clay)}
+.ledgers{border-top:1px solid #b68b49aa;padding:0 6% 3px}
+.ledgers summary{padding:13px 0;color:var(--clay);font-weight:650;text-align:center}
+.ledgers[open]{padding-bottom:20px}
+.map-layout{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:start}
+.map-board{min-height:0}
+.map-info{padding:17px;gap:6px}
+.map-info h3{margin:.1rem 0;font-size:clamp(1.6rem,2.6vw,2rem)}
+.map-info #zone-text{margin-bottom:6px;font-size:.96rem}
+.map-note{padding-top:.25rem;font-size:.79rem}
+.zone-photo{width:100%;display:block;margin-bottom:8px}
+.zone-photo img{width:100%;object-fit:cover;height:clamp(160px,14vw,200px);display:block;border-radius:7px}
+.map-caption select{max-width:100%;min-height:42px;border-radius:7px;color:var(--pine);padding:4px 7px;font:inherit;border:1px solid #a87d45;background:#fff2d6}
+.map-caption label{font-weight:bold}
+.album-index,.play-buttons,.tree-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.album-index button,.play-buttons button,.tree-buttons button{flex:auto;min-height:46px;color:var(--pine);background:#fff0d0;border:1px solid #ab7838;font:600 1rem/1.26 var(--serif);border-radius:8px;padding:10px}
+:is(.album-index,.tree-buttons) button[aria-pressed=true],.play-buttons button:enabled{color:#ffebbe;background:var(--pine)}
+:is(.album-index,.tree-buttons,.play-buttons) button:enabled:hover{color:#fff3da;background:#80351d}
+.photo-chapter{padding:clamp(12px,2vw,24px);margin:0}
+.log-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.log-cards article{display:flex;flex-direction:column}
+.log-cards img{width:100%;aspect-ratio:1.75;display:block;object-fit:cover}
+.log-cards article>div{display:flex;flex:auto;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(14px,1.8vw,22px)}
+.log-cards article>div a{margin-top:auto;color:var(--clay);font-weight:bold;text-underline-offset:4px}
+.aid-meter{font-size:.9rem;color:var(--pine);font-weight:650}
+.aid-meter progress{display:block;width:100%;height:13px;margin:6px 0;border:none;border-radius:4px;overflow:hidden;appearance:none;background:#dccaa1;accent-color:#33734f}
+.aid-meter progress::-webkit-progress-bar{background:#dccaa1}
+.aid-meter progress::-webkit-progress-value{background:#266345}
+.aid-meter progress::-moz-progress-bar{background:#266345}
+#aid-breakdown{margin-block:14px 6px}
+.aid details+details{margin-top:10px}
+.wish-list li{margin-block:8px}
+.pasture{width:100%;height:auto;display:block;--front:#d0cc77;--land:#a4bc67;--leaf:#449354;--blue:#85bdce;--roof:#9f4227;--frost:#63815a;--sun:#ffda69}
+[data-folk-season=winter] .pasture{--front:#f4efe0;--land:#cbdfe1;--leaf:#67834e;--blue:#77a2c4;--roof:#f9f4e3;--frost:#d5e0dc}
+[data-folk-season=spring] .pasture{--front:#d8df86;--land:#a4c26c;--blue:#96cbd3}
+[data-folk-season=autumn] .pasture{--front:#f2c56a;--land:#d99b43;--leaf:#c45c23;--blue:#dfa975;--frost:#b97937}
+[data-daylight=night] .pasture{--blue:#324867;--sun:#fffce2}
+.play-panel{padding:clamp(12px,2vw,22px);border-top:3px double #b78546}
+.play-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.play-line b{color:var(--clay);white-space:nowrap}
+.play-buttons{margin-bottom:0}
+.play-buttons button:disabled{opacity:.75;cursor:default}
+.play-buttons .finished:before{content:'✓ ';color:#126140}
+#yard-reset{color:var(--clay);margin-top:6px;padding:7px 0}
+.grain,.nest-eggs{opacity:0}
+.did-grain .nest-eggs,.did-grain .grain{opacity:1}
+.did-eggs .nest-eggs,.did-eggs .grain{opacity:0}
+.did-water .sprout{transform:scale(1.48)}
+.did-goat .goat-head{transform:rotate(18deg)}
+.did-hive .swarm{transform:translateX(-90px) scale(1.28);transform-origin:805px 85px}
+.did-ducks .flock{transform:translate(-32px,8px)}
+.did-grain .chickens{transform:translate(16px,5px)}
+@media(prefers-reduced-motion:no-preference){
+ .swarm,.sprout,.goat-head,.flock,.chickens,.nest-eggs{transition:transform 1.2s ease,opacity .45s}
+ .swarm use{animation:buzz 3.5s ease-in-out infinite alternate}
+ .swarm use:nth-child(2){animation-delay:-2s}
+ .flock{animation:paddle 7s ease-in-out infinite alternate}
+ .chickens{animation:walk 5.2s ease-in-out infinite alternate}
+ .beak{animation:peck 2.8s ease-in-out infinite}
+ .goat-head{animation:nod 5s infinite}
+ .did-grain .chickens,.did-goat .goat-head,.did-ducks .flock{animation:none}
+ .did-grain .beak{animation-duration:1s}
+ .did-hive .swarm use{animation-duration:1.25s}
+}
+@keyframes buzz{to{transform:translate(28px,-24px)}}
+@keyframes paddle{0%{transform:translate(-22px,0)}50%{transform:translate(0,-5px)}100%{transform:translate(36px,4px)}}
+@keyframes nod{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(10deg)}}
+@keyframes walk{0%{transform:translate(0,0)}35%{transform:translate(16px,-6px)}70%{transform:translate(28px,6px)}100%{transform:translate(36px,4px)}}
+@keyframes peck{0%,45%,80%,100%{transform:rotate(0)}65%{transform:rotate(75deg)}}
+@media(min-width:971px) and (max-width:1180px){
+ .map-pin{font-size:.76rem;gap:3px;padding:3px;min-height:34px}
+}
+@media(max-width:970px){
+ .paths>div{grid-template-columns:repeat(3,1fr)}
+ .paths a:nth-child(4):before{content:none}
+ .paths a{padding:13px 0}
+ .map-layout{grid-template-columns:1fr}
+ .map-info{display:grid;grid-template-columns:36% auto;gap:4px 18px;align-items:start;justify-items:start}
+ .zone-photo{grid-row:1/6;margin:0;height:100%}
+ .zone-photo img{height:100%;max-height:300px}
+ .day-card{grid-template-columns:1fr 1fr;gap:18px}
+ .sun-dial{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:16px}
+ .sun-dial svg{max-width:30%;order:1}
+ .sun-dial p{flex:auto;justify-content:flex-start;gap:25px}
+ .log-cards{gap:10px}
+ .play-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .log-cards{grid-template-columns:1fr}
+ .log-cards article{display:grid;grid-template-columns:34% 1fr}
+ .log-cards article>a img{height:100%}
+ .census{grid-template-columns:1fr 1fr;row-gap:12px}
+ .census>*:nth-child(3){border:none}
+}
+@media(max-width:690px){
+ .hero{padding-bottom:9.2rem}
+ .hero-season-tools{width:calc(100% - 32px);grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:4px 9px;padding:7px 10px;justify-items:start}
+ .hero-season-tools label{grid-row:1}
+ .hero-season-tools select{grid-row:2;padding:4px;font-size:13px}
+ .hero-season-tools .hero-credit{text-align:center;width:100%;margin-top:5px}
+ .paths>div{width:calc(100% - 10px)}
+ .paths a{font-size:clamp(13px,3.7vw,16px);padding:14px 0}
+ .paths a+a:before{font-size:6px}
+ .map-board .map-pin{font-size:0;gap:0;min-height:34px;min-width:34px;padding:3px;justify-content:center}
+ .map-board .map-pin span{font-size:13px;min-width:25px;height:25px}
+ .map-info{display:flex;gap:6px;padding:12px}
+ .zone-photo img{height:195px}
+ .map-caption{gap:8px}
+ .map-caption select{flex:auto}
+ .album-index,.play-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .album-index button,.play-buttons button{padding:10px 4px;font-size:15px}
+ .album-index button:last-child{grid-column:1/-1}
+ .play-line{font-size:.9rem;align-items:flex-start}
+ .ledgers summary{font-size:.92rem}
+}
+@media(max-width:570px){
+ .log-cards article{display:flex}
+ .log-cards article>a img{height:180px}
+ .day-card{grid-template-columns:1fr;gap:13px;padding:18px}
+ .day-card h2{font-size:clamp(1.62rem,7.7vw,2.25rem)}
+ .day-card .forecast{border-left:none;border-top:1px solid #efce805c;padding:15px 0 0}
+ .sun-dial{display:block;max-width:100%}
+ .sun-dial svg{max-width:100%;height:60px}
+ .sun-dial p{justify-content:space-between;gap:4px}
+ .census span{font-size:.81rem}
+ .map-caption label{display:none}
+ .map-caption select{flex-basis:100%}
+ .play-panel{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sky,.sky>div,.weather-layer i{animation:none!important;transition:none!important}
+ .sky .weather-layer i{top:var(--y)}
+}
+
+.map-caption span:last-child i{background:#bf873b}
+.map-caption span:first-of-type i{background:#87a174}
+@media(min-width:691px){
+ .map-pin[data-zone="house"]{--x:37%!important}
+ .map-pin[data-zone="pond"]{--x:58%!important}
+}
+@media(max-width:800px),(min-width:971px) and (max-width:1120px){
+ .map-board .map-pin{font-size:0;gap:0;min-height:36px;min-width:36px;padding:3px;justify-content:center}
+}
+.weather-credit{margin-top:5px;font-size:.8rem;color:#ffe9bb}
+.weather-credit p{padding:7px 0}
+.weather-credit summary{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:410px){
+ .map-pin[data-zone="barns"]{--y:26%!important}
+ .map-pin[data-zone="compost"]{--y:71%!important}
+ .map-pin[data-zone="grove"]{--x:84%!important;--y:48%!important}
+ .map-pin[data-zone="pond"]{--x:56%!important;--y:87%!important}
+}
+/* Faces and the egg are near the edge of these portrait photographs. */
+#diary img[src$="egg-small.webp"],.stall>img{object-position:center 100%}
+#diary img[src$="swarm-small.webp"]{object-position:center 30%}
+#zone-photo[src$="archive-00-small.webp"]{object-position:center 82%}
+#zone-photo[src$="apihouse-plan.jpg"]{object-fit:contain;background:#e0c397}

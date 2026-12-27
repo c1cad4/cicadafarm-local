@@ -9,8 +9,8 @@
 <title>Цикада Ферма — семейное хозяйство</title>
 <link href="assets/mark.png" rel="icon" type="image/png"/>
 <link href="style.css" rel="stylesheet"/>
-<script defer="" src="map.js"></script>
-<script defer="" src="app.js"></script>
+<script defer="" src="map.js?v=27"></script>
+<script defer="" src="app.js?v=27"></script>
 <script defer="" src="seasons-music.js"></script>
 <meta content="Цикада Ферма — семейное хозяйство" property="og:title"/><meta content="website" property="og:type"/><meta content="История фермы, природа, пасека и наше хозяйство." property="og:description"/><link href="https://c1cad4.github.io/cicadafarm-local/" rel="canonical"/><style>
 .hero .farm-links{display:grid;grid-template-columns:1.55fr 1fr .94fr 1.06fr;gap:12px;max-width:925px}
@@ -28,36 +28,6 @@
 @media(prefers-reduced-motion:no-preference){.farm-invite{transition:transform .2s,filter .2s}.farm-invite:hover{transform:translateY(-3px)}}
 @media(max-width:1060px){.hero .farm-links{grid-template-columns:repeat(3,1fr);max-width:680px}.farm-links .kitchen-invite{grid-column:1/-1;gap:16px}.farm-links .farm-invite:not(.kitchen-invite){min-height:56px}}
 @media(max-width:620px){.hero .farm-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.farm-links #hero-music{grid-column:1/-1}.farm-links .farm-invite{font-size:15px;gap:6px}.farm-links .kitchen-invite{font-size:20px}.kitchen-invite .kitchen-hint{font-size:11px}}
-/* Farm navigation */
-.site-header#top{background:linear-gradient(105deg,#102b23,#244538 48%,#102921);color:#fff3d4;border-top:2px solid #d5aa62}
-.site-header#top:after{content:"";display:block;height:10px;border-block:1px solid #dfb266;background:#772d20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath fill='none' stroke='%23f4cb83' stroke-width='1.5' d='M0 5h6l4-4 4 4-4 4-4-4m8 0h4l6-4 6 4-6 4-6-4m12 0h4l4-4 4 4-4 4-4-4m8 0h6'/%3E%3Cpath fill='%23ffdb96' d='M22 5l2-2 2 2-2 2z'/%3E%3C/svg%3E") repeat-x center}
-.site-header .brand{color:#ffe0a0}
-.site-header .brand small{color:#f3dfb8;letter-spacing:.11em}
-.site-header .brand img{border-radius:50%;box-shadow:0 0 0 1px #eac37f,0 0 0 4px #102e25,0 0 0 5px #bd914e;margin-inline:5px}
-.site-header nav{gap:clamp(4px,1vw,18px)}
-.site-header nav a{position:relative;padding:12px 8px;color:#fff4da;font:600 17px/1.2 Georgia,serif;text-decoration:none;white-space:nowrap}
-.site-header nav a:hover,.site-header nav a:focus-visible{color:#ffd47c;text-decoration:none}
-.site-header nav a:after{content:"";position:absolute;inset:auto 10% 3px;height:2px;background:#edc47b;transform:scaleX(0);transition:transform .2s}
-.site-header nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
-.site-header nav a[href="#shop"]{color:#ffda8b}
-.site-header nav a[href="#shop"]:before{content:"";display:inline-block;width:10px;height:14px;border:1.5px solid currentColor;border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;margin-right:6px;vertical-align:-1px}
-.site-header .header-cta{font:700 17px Georgia,serif;background:linear-gradient(#ffde98,#edb560);color:#58200f;border:1px solid #ffe6ad;border-radius:9px;box-shadow:inset 0 0 0 3px #f6c575,inset 0 0 0 4px #953c22;gap:8px}
-.site-header .header-cta:before{content:"♥";color:#952e1a}
-.site-header .header-cta:hover{filter:brightness(1.12)}
-.site-header a:focus-visible{outline:2px solid #ffd885;outline-offset:3px}
-@media(max-width:1110px){
-.site-header .header-layout{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 0 4px}
-.site-header nav{grid-column:1/-1;grid-row:2;justify-content:space-between;border-top:1px solid #edc47b50}
-}
-@media(max-width:690px){
-.site-header .header-layout{width:calc(100% - 28px)}
-.site-header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
-.site-header nav a{font-size:15px;padding:12px 0}
-.site-header .header-cta{font-size:14px;padding:0 12px;gap:4px}
-.site-header .brand{font-size:clamp(15px,4.7vw,19px)}
-.site-header .brand small{font-size:8px;letter-spacing:.05em}
-}
-@media(max-width:365px){.site-header .header-cta:before{display:none}.site-header .brand img{width:30px;height:30px}.site-header nav a{font-size:14px}}
 #support .aid{padding:clamp(14px,3vw,40px);border:1px solid #bd8846;border-radius:18px;background:linear-gradient(#ffebbded,#f8dfadee),url(eggs/linen.webp) center top/170% auto;color:#312615}
 .aid-grid,.aid-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
 .aid-stats{grid-template-columns:repeat(3,1fr);background:#19392f;color:#fff4d8;padding:22px;border-radius:12px;border:4px double #ebb964;text-align:center}
@@ -85,6 +55,11 @@
 @media(max-width:890px){.stall{grid-template-columns:32% 1fr;padding-right:14px}.stall aside{display:none}}
 @media(max-width:640px){.stall{grid-template-columns:1fr;padding:0;gap:0}.stall>img{height:200px}.stall>div{padding:18px}}
 </style>
+<link rel="stylesheet" href="navigation.css?v=27">
+<link rel="stylesheet" href="farm.css?v=27">
+<script defer src="farm-log.js?v=27"></script>
+<script defer src="almanac.js?v=27"></script>
+<script defer src="farm.js?v=27"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -99,6 +74,7 @@
 </header>
 <main id="main">
 <section aria-labelledby="welcome" class="hero">
+<div class="sky" aria-hidden="true"><div class="mist"></div><div class="stars"></div><div class="weather-layer"></div></div>
 <div aria-hidden="true" class="season-effects" id="season-effects"></div>
 <div class="shell hero-content">
 <p class="eyebrow"><span class="line"></span> Семейная ферма <span class="hero-season" hidden="" id="season-label"></span></p>
@@ -122,8 +98,61 @@
 <option value="summer">Лето</option>
 <option value="autumn">Осень</option>
 </select>
-<span class="hero-credit">Иллюстрация к истории фермы</span>
+<label for="sky-mode">Небо</label>
+<select id="sky-mode">
+<option value="auto">По погоде</option><option value="dawn">Рассвет</option>
+<option value="day">День</option><option value="dusk">Закат</option><option value="night">Звёзды</option>
+<option value="rain">Дождь</option><option value="snow">Снег</option><option value="fog">Туман</option>
+</select>
+<a href="#today" class="hero-credit" id="hero-now">Время и погода в Пластуне ↓</a>
 </div>
+</section>
+<nav class="paths" aria-label="Прогулка по ферме"><div class="shell">
+<a href="#today">Сегодня</a><a href="#yard">Двор Цикады</a><a href="apiary/">Пасека</a>
+<a href="forest/">Цикада Лес</a><a href="#diary">Дневник</a><a href="#photo-story">Фотоальбом</a>
+</div></nav>
+<section id="today" aria-labelledby="today-title" class="shell almanac">
+  <div class="day-card">
+    <div><p class="eyebrow" id="local-date">Приморье · Пластун</p>
+      <h2 id="today-title">Сегодня на ферме</h2>
+      <p class="clock-line">В Пластуне <strong id="local-clock">—</strong> <span id="local-phase"></span></p>
+    </div>
+    <div class="sun-dial">
+      <svg viewBox="0 0 240 80" aria-hidden="true">
+        <path d="M4 71H236M8 71Q120 -51 232 71" fill="none" stroke="#f8d99a" stroke-dasharray="4 4"/>
+        <circle id="sun-mark" cx="120" cy="10" r="9" fill="#ffda82"/>
+      </svg>
+      <p><span>Восход <b id="rise">—</b></span><span>Закат <b id="set">—</b></span></p>
+    </div>
+    <div class="forecast">
+      <p class="eyebrow">Прогноз для Пластуна</p>
+      <p id="weather-value" role="status">Уточняем погоду…</p>
+      <p id="wind"></p>
+      <small><a href="https://www.met.no/en" rel="noopener noreferrer" target="_blank">MET Norway</a><span id="forecast-time"></span></small>
+      <details class="weather-credit"><summary>Об источнике</summary>
+      <p>Почасовой прогноз <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">Locationforecast</a> для центра Пластуна. Данные MET Norway по лицензии <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Перевели описания и округлили значения. Время местное.</p>
+      <p>Используем координаты посёлка. Браузер запрашивает прогноз у MET Norway, сервис видит IP-адрес. <a href="https://www.met.no/en/About-us/privacy">О данных</a></p></details>
+      <button id="weather-refresh" type="button" hidden>Обновить</button>
+    </div>
+  </div>
+  <div class="census">
+    <div><b id="daily-eggs">Нет записи</b><span>Сбор яиц сегодня</span></div>
+    <div><b>2 козы и козёл</b><span>В летописи двора</span></div>
+    <a href="apiary/"><b>7 семей</b><span>Начало пасеки →</span></a>
+    <a href="forest/"><b>3 200+ дубов</b><span>Посадили за два года →</span></a>
+  </div>
+  <details class="ledgers"><summary>Заглянуть в журнал хозяйства</summary>
+    <p>Вносим записи вручную. Сбор за сегодня указываем, когда пересчитаем яйца. Данные о посадках и первых роях взяты из семейной истории.</p>
+    <ul id="farm-records"></ul>
+    <small>Архив хозяйства · 27 декабря 2026 года. Восход и закат рассчитаны для центра Пластуна без учёта сопок.</small>
+  </details>
+</section>
+<section class="shell section" id="shop" aria-labelledby="shop-title">
+<div class="stall"><img src="assets/photo-story/egg.webp" alt="Яйцо из нашего курятника" loading="lazy">
+<div><p class="eyebrow">Фермерская лавка · Пластун</p><h2 id="shop-title">Домашние яйца</h2>
+<p><strong>210 ₽ за десяток.</strong> Выберите, сколько десятков отложить. Мы уточним наличие и договоримся, когда вам удобно забрать яйца.</p>
+<a class="button button-honey" href="eggs/#booking">Рассчитать заказ</a> <a class="button button-green" href="eggs/#kitchen">18 рецептов</a></div>
+<aside><a href="eggs/"><img src="eggs/farm-qr.svg" alt="Перейти на страницу яиц"/></a><a href="eggs/farm-qr.svg" download>Скачать QR-код</a></aside></div>
 </section>
 <section aria-labelledby="farm-music-title" class="farm-music">
 <div class="shell music-layout">
@@ -150,22 +179,8 @@
 </div>
 </div>
 </section>
-<div class="facts">
-<div class="shell facts-layout">
-<div><strong>3 года</strong><span>с тех пор, как вернулись домой</span></div>
-<div><strong>7 семей</strong><span>пчёл поселились на ферме</span></div>
-<div><strong>3 200+</strong><span>дубов посадили за два года</span></div>
-</div>
-</div>
-<section class="shell section" id="shop" aria-labelledby="shop-title">
-<div class="stall"><img src="assets/photo-story/egg.webp" alt="Яйцо из нашего курятника" loading="lazy">
-<div><p class="eyebrow">Фермерская лавка · Пластун</p><h2 id="shop-title">Домашние яйца</h2>
-<p><strong>210 ₽ за десяток.</strong> Выберите, сколько десятков отложить. Мы уточним наличие и договоримся, когда вам удобно забрать яйца.</p>
-<a class="button button-honey" href="eggs/#booking">Рассчитать заказ</a> <a class="button button-green" href="eggs/#kitchen">18 рецептов</a></div>
-<aside><a href="eggs/"><img src="eggs/farm-qr.svg" alt="Перейти на страницу яиц"/></a><a href="eggs/farm-qr.svg" download>Скачать QR-код</a></aside></div>
-</section>
 <section class="shell section" id="farm-map">
-<div class="section-head"><div><p class="eyebrow"><span class="line"></span> Прогулка по хозяйству</p><h2>Карта фермы</h2></div><p>Загляните в разные уголки фермы: от огорода и пасеки до проектов, которые мы хотим воплотить.</p></div>
+<div class="section-head"><div><p class="eyebrow"><span class="line"></span> Прогулка по хозяйству</p><h2>Карта фермы</h2></div><p>Выберите место на карте или в списке. Рядом с картой откроется фото или эскиз будущей постройки.</p></div>
 <div class="map-layout">
 <div class="map-frame">
 <div class="map-board">
@@ -177,23 +192,115 @@
 <button aria-controls="map-info" aria-pressed="false" class="map-pin" data-zone="compost" style="--x:73%;--y:68%" type="button"><span>05</span> Компостер</button>
 <button aria-controls="map-info" aria-pressed="false" class="map-pin is-planned" data-zone="house" style="--x:41%;--y:88%" type="button"><span>06</span> Апидомик</button>
 <button aria-controls="map-info" aria-pressed="false" class="map-pin is-planned" data-zone="capsules" style="--x:25%;--y:46%" type="button"><span>07</span> «Рассвет»</button>
+<button aria-controls="map-info" aria-pressed="false" class="map-pin" data-zone="pond" style="--x:56%;--y:85%" type="button"><span>08</span> Пруд</button>
+<button aria-controls="map-info" aria-pressed="false" class="map-pin" data-zone="grove" style="--x:81%;--y:51%" type="button"><span>09</span> Сад</button>
 </div>
-<div class="map-caption"><span><i></i> Хозяйство</span><span><i></i> Проекты</span></div>
+<div class="map-caption"><label for="zone-picker">Место</label><select id="zone-picker" aria-controls="map-info"></select><span><i></i> Хозяйство</span><span><i></i> Проекты</span></div>
 </div>
 <aside aria-live="polite" class="map-info" id="map-info">
-<div aria-hidden="true" class="map-info-icon" id="zone-icon">✿</div>
+<a class="zone-photo" href="assets/photo-story/archive-16.webp" target="_blank" rel="noopener"><img src="assets/photo-story/archive-16-small.webp" id="zone-photo" alt="Улей на пасеке" loading="lazy"></a>
 <p class="eyebrow" id="zone-status">Работает</p>
 <h3 id="zone-title">Пасека</h3>
 <p id="zone-text">Четыре роя мы поймали сами, ещё три семьи нам подарили. Так началась наша пасека. Сеем медоносы и заботимся о здоровье пчёл.</p>
+<a href="apiary/" id="zone-next" class="button button-green">Пойти на пасеку</a>
 <button class="button button-green" hidden="" id="zone-link" type="button">Открыть проект</button>
-<p class="map-note">Иллюстративная схема хозяйства; расположение объектов приблизительное.</p>
+<p class="map-note">Схема условная. Нажмите на фото, чтобы открыть его целиком.</p>
 </aside>
+</div>
+</section>
+<section id="yard" class="shell section" aria-labelledby="yard-title">
+<div class="section-head"><div><p class="eyebrow"><span class="line"></span> Маленькая игра</p><h2 id="yard-title">Двор Цикады</h2></div>
+<p>Покормите курочек и загляните в гнездо. Впереди ещё несколько дел. Играйте, пока открыта страница. В журнал фермы яйца из игры не попадают.</p></div>
+<div class="yard-game">
+<svg class="pasture" viewBox="0 0 1000 356" role="img" aria-labelledby="stage-title">
+<title id="stage-title">Деревенский двор с курочками, козой, утками на пруду, пасекой и молодым деревцем</title>
+<defs>
+<linearGradient id="sky-paint" x2="0" y2="1"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="#ffeac1"/></linearGradient>
+<linearGradient id="water-paint" x2="0" y2="1"><stop stop-color="#6eaca7"/><stop offset="1" stop-color="#c1dfc7"/></linearGradient>
+<pattern id="logs" width="12" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="16" fill="#9d582e"/><path stroke="#603b25" stroke-width="2" d="M0 0H12"/><path stroke="#c88945" d="M0 3H12"/></pattern>
+<pattern id="tufts" width="53" height="28" patternUnits="userSpaceOnUse"><path d="M12 9l-3-7 6 6 4-5-3 7M43 23l-2-5 5 5" fill="#546732" opacity=".22"/></pattern>
+<g id="fir"><path d="M-2 0V-40H2V0" fill="#59442d"/><path d="M0-102l-18 44 8-2-17 32 12-4L-36-5Q0 3 35-5L14-31l13 3-17-33 9 4Z" fill="currentColor"/><path d="M0-98l-16 40 14-7-18 30 18-9-24 34 27-9Z" fill="var(--frost)" opacity=".66"/></g>
+<g id="pines"><use href="#fir" transform="translate(0 10) scale(.8)"/><use href="#fir" x="30"/><use href="#fir" transform="translate(60 5) scale(.7)"/><use href="#fir" transform="translate(93 8) scale(1.2)"/><use href="#fir" transform="translate(126 4) scale(.8)"/></g>
+<g id="hen">
+<path d="M-7 1v15l-7 3m7-3 6 3M5 1v15l-5 3m5-3 7 3" fill="none" stroke="#996026" stroke-width="3"/>
+<path d="M-8-6Q-32-37-29-12l-7-1Q-31 6-14 3Z" fill="#81402b"/>
+<ellipse cy="-3" rx="22" ry="16" fill="currentColor"/>
+<path d="M-18-9Q6-19 6-1Q-4 9-18-9" fill="#bf773c" opacity=".76"/>
+<g class="beak"><path d="M6-4L10-24Q17-31 24-19L22-5Z" fill="currentColor"/>
+<path d="M10-23Q6-34 13-29Q17-38 20-29Q29-31 23-22M21-17Q33-8 22-8" fill="#bb3219"/>
+<circle cx="17" cy="-19" r="9" fill="currentColor"/><path d="M25-20l9 4-10 2" fill="#cb7224"/><circle cx="20" cy="-21" r="1.7" fill="#402814"/></g>
+</g>
+<g id="duck"><path d="M-42 6h85m-68 5h31" stroke="#f1ffe2" stroke-width="2"/><path d="M-31-12q29 8 40-3Q21-34 25-8Q8 22-31-12" fill="#ffe5ae"/><ellipse cx="-5" cy="-4" rx="13" ry="6" fill="#b8875f"/><circle cx="19" cy="-17" r="10" fill="#245746"/><path d="M27-17l14 5-15 1" fill="#ef8c30"/><circle cx="22" cy="-19" r="1.5" fill="#fff3c7"/></g>
+<g id="hive"><rect width="50" height="48" rx="2" fill="currentColor" stroke="#624633" stroke-width="2"/><path d="M0 14H50M0 28H50M5 49v9M45 49v9" stroke="#60462d" stroke-width="3"/><path d="M-5 1V-5L25-14 55-5V1" fill="#445548"/><path d="M14 39H36" stroke="#512e17" stroke-width="6"/></g>
+<g id="bee"><ellipse cx="-3" cy="-6" rx="6" ry="4" fill="ivory"/><ellipse cx="5" cy="-6" rx="6" ry="4" fill="ivory"/><ellipse rx="9" ry="6" fill="#ffb331" stroke="#502f13" stroke-width="1"/><path d="M-3-6V6M3-6V6" stroke="#362510" stroke-width="3"/></g>
+<g id="bough"><path d="M0 0Q-28-3-27-23Q-6-25 0 0M0-20Q24-47 34-36Q33-15 0-20" fill="var(--leaf)"/></g>
+</defs>
+<path fill="url(#sky-paint)" d="M0 0H1000V240H0Z"/>
+<circle cx="643" cy="68" r="55" fill="#fff1b2" opacity=".25"/><circle cx="643" cy="68" r="38" fill="var(--sun)"/>
+<path fill="#92a68e" d="M0 88Q103-50 244 87Q337 22 447 78T671 90Q861-53 1000 68V168H0"/>
+<path fill="#557d70" d="M0 133Q155 83 293 132Q432 5 589 114Q760 193 1000 33V187H0"/>
+<path d="M353 36q12-6 19 6q6-10 19-9M395 55q9-4 13 3q5-7 14-5" fill="none" stroke="#455347" stroke-width="3"/>
+<g color="#375b47"><use href="#pines" x="18" y="146"/><use href="#pines" x="226" y="159"/><use href="#pines" x="721" y="162"/><use href="#pines" x="879" y="134"/></g>
+<path fill="var(--land)" d="M0 142Q163 124 366 159T711 149Q859 104 1000 133V356H0Z"/>
+<path d="M0 149Q185 129 385 163T714 155" fill="none" stroke="#fffacc" stroke-width="7" opacity=".48"/>
+<g fill="none" stroke-linecap="round"><path d="M10 160L510 190M10 184L510 212" stroke="#87633f" stroke-width="9"/><path d="M10 154L510 184" stroke="#ffe0a2" stroke-width="3"/><path d="M25 149v60m60-56v60m58-58v61m58-56v60m62-55v60m62-58v61m59-55v58m58-58v61m63-55v55" stroke="#765335" stroke-width="12"/></g>
+<path d="M0 195Q260 260 568 196Q774 152 1000 218V356H0Z" fill="var(--front)"/><path d="M0 195H1000V356H0Z" fill="url(#tufts)"/>
+<ellipse cx="155" cy="214" rx="119" ry="17" fill="#39462c" opacity=".2"/>
+<path d="M65 213V112L157 60 246 119V213Z" fill="url(#logs)" stroke="#4f301e" stroke-width="3"/>
+<path d="M205 72V31H227V94" fill="#69402c"/>
+<path d="M32 126L141 38H165L278 126H246L153 66 66 126Z" fill="#632e1c"/><path d="M32 121L153 42 277 121" fill="none" stroke="var(--roof)" stroke-width="14" stroke-linejoin="round"/>
+<path stroke="#ffdfa1" stroke-width="5" fill="none" d="M52 125L154 56 258 125M69 121H241M143 94l11-12 11 12-11 12z"/>
+<path d="M89 213V137H144V213" fill="#503020" stroke="#e9b46b" stroke-width="5"/><path d="M90 210h54l17 30H73" fill="#b98a55"/><path d="M84 220h63m-68 9h75" stroke="#71432b" stroke-width="3"/>
+<path d="M172 143h44v42h-44Z" fill="#ffcf63" stroke="#ffebbc" stroke-width="6"/><path d="M195 144v40m-23-20h44" stroke="#ae5325" stroke-width="4"/>
+<use href="#hive" x="757" y="135" color="#e0a03e"/><use href="#hive" x="818" y="126" color="#6eaa89"/><use href="#hive" x="881" y="130" color="#e9b85b"/>
+<g class="swarm"><use href="#bee" x="740" y="95"/><use href="#bee" x="821" y="78"/><use href="#bee" x="866" y="103"/></g>
+<ellipse cx="802" cy="284" rx="171" ry="51" fill="#80693c" opacity=".4"/>
+<ellipse cx="800" cy="282" rx="170" ry="48" fill="url(#water-paint)" stroke="#fcf1c3" stroke-width="3"/>
+<g class="flock"><use href="#duck" x="728" y="280"/><use href="#duck" transform="translate(812 303) scale(.8)"/><use href="#duck" transform="translate(861 271) scale(-1 1)"/></g>
+<path d="M955 308l-13-61m11 63 18-59m-28 60-25-38" stroke="#80753c" stroke-width="5"/><path d="M941 251l-4-17m35 20 4-19" stroke="#874e25" stroke-linecap="round" stroke-width="9"/>
+<g transform="translate(548 206)">
+<ellipse cx="-4" cy="41" rx="63" ry="9" fill="#39462c" opacity=".25"/>
+<path d="M-41 0v38m71-45v45m-52-38v35m32-31v31" stroke="#714830" stroke-width="9"/>
+<path d="M-34-4Q-70-29-54-32L-34-18" fill="#f3e8cd"/>
+<ellipse rx="53" ry="28" cy="-6" fill="#f9edce"/><ellipse rx="23" ry="19" cy="-14" cx="-20" fill="#ab693e"/>
+<g class="goat-head"><path d="M26-3L32-50L70-29 48-5Z" fill="#f9edce"/>
+<path d="M45-50Q26-97 15-86M57-52q-6-39-22-43" fill="none" stroke="#7d583d" stroke-width="6" stroke-linecap="round"/>
+<path fill="#945b34" d="M40-55q-32-15-37-1Q14-38 40-42M61-50q24-18 33-9Q84-41 61-40"/>
+<path d="M58-23l10 23 7-25" fill="#d2ac70"/><ellipse cx="54" cy="-42" rx="21" ry="23" fill="#fff2d6" transform="rotate(-27 54 -42)"/>
+<circle cx="57" cy="-47" r="3.5" fill="#412e1b"/><ellipse cx="71" cy="-30" rx="8" ry="6" fill="#684431"/>
+<path d="M31-28L52-16" stroke="#ae391b" stroke-width="6"/><circle cx="46" cy="-13" r="6" fill="#f9b635"/></g></g>
+<g transform="translate(397 277)"><ellipse rx="30" ry="7" fill="#765632"/><g class="sprout"><path d="M0 0V-64M0-26l23-18M0-41l-20-17" stroke="#6b4021" stroke-width="6" fill="none"/><use href="#bough" y="-35"/><use href="#bough" x="-4" y="-14"/><use href="#bough" transform="translate(19 -40) scale(-.7 .7)"/></g></g>
+<g class="grain" fill="#d99025" stroke="#a36621"><circle cx="177" cy="304" r="4"/><circle cx="184" cy="299" r="3"/><circle cx="204" cy="295" r="4"/><circle cx="160" cy="310" r="4"/><circle cx="180" cy="316" r="4"/></g>
+<g class="chickens"><use href="#hen" x="93" y="264" color="#ffe7bd"/><use href="#hen" transform="translate(234 256) scale(-.9 .9)" color="#c45129"/><use href="#hen" x="135" y="306" color="#fff4dd"/></g>
+<g transform="translate(298 314)"><ellipse rx="48" ry="12" fill="#986237"/>
+<g class="nest-eggs" fill="#fff5dc" stroke="#b58344" stroke-width="1.5"><ellipse rx="11" ry="16" cx="-21" cy="-10"/><ellipse rx="11" ry="16" cy="-13"/><ellipse rx="11" ry="16" cx="21" cy="-10"/></g>
+<path d="M-49-2Q0 11 49-2L34 16Q0 29-34 16Z" fill="#ba7229"/><path d="M-40 6Q0 19 41 6M-32 14Q0 24 31 14" stroke="#fcd583" fill="none" stroke-width="4"/></g>
+</svg>
+<div class="play-panel">
+<div class="play-line"><p id="yard-result" role="status">Начните с зерна для курочек.</p><b id="yard-count">0 из 6 дел</b></div>
+<div class="play-buttons"><button data-task="grain">Дать зерно</button><button data-task="eggs" disabled>Собрать яйца</button><button data-task="goat">Угостить козу</button><button data-task="ducks">Позвать уток</button><button data-task="hive">Посмотреть пчёл</button><button data-task="water">Полить дубок</button></div>
+<button type="button" class="text-button" id="yard-reset">Начать заново</button>
+</div></div>
+</section>
+<section id="diary" class="shell section" aria-labelledby="diary-title">
+<div class="section-head"><div><p class="eyebrow"><span class="line"></span> Семейная летопись</p><h2 id="diary-title">Дневник фермы</h2></div>
+<p>Короткие записи о том, что изменилось за день. А в книге нашей истории — как появился первый улей и кто помог построить двор.</p></div>
+<div class="log-cards">
+<article><a href="eggs/#booking"><img src="assets/photo-story/egg-small.webp" alt="Яйцо из нашего курятника" loading="lazy"></a>
+<div><time datetime="2026-12-27">27 декабря 2026</time><h3>Яйца можно отложить</h3>
+<p>Десяток стоит 210 ₽. Выберите количество в лавке и отправьте нам готовое сообщение. Мы проверим, сколько есть, и договоримся о встрече.</p><a href="eggs/#booking">В лавку →</a></div></article>
+<article><a href="eggs/#kitchen"><img src="eggs/plates.webp" alt="Подборка блюд из яиц" loading="lazy"></a>
+<div><time datetime="2026-12-26">26 декабря 2026</time><h3>Собрали книгу рецептов</h3>
+<p>Что приготовить, если под рукой только яйца? Собрали 18 идей и добавили расчёт пищевой ценности по весу или поштучно.</p><a href="eggs/#kitchen">Открыть рецепты →</a></div></article>
+<article><a href="apiary/"><img src="assets/photo-story/swarm-small.webp" alt="Рой пчёл на ветке" loading="lazy"></a>
+<div><span>Из семейного архива</span><h3>Рой на дереве</h3>
+<p>Однажды летом мы заметили на дереве рой. Собрали для него улей, и пчёлы остались. С того дня рядом с огородом зажила пасека.</p><a href="apiary/">Заглянуть в ульи →</a></div></article>
 </div>
 </section>
 <section class="paper-section" id="story">
 <div class="shell section story-layout">
 <div class="story-intro">
-<p class="eyebrow"><span class="line"></span> Как всё начиналось</p><h2>Вернуться домой</h2>
+<p class="eyebrow"><span class="line"></span> Книга истории фермы</p><h2>Вернуться домой</h2>
 <blockquote>«Когда у нас родилась дочь, я понял, что хочу подарить ей такое же детство, какое было у меня. Чтобы она могла бегать босиком по траве, пить чистую воду, купаться в море, дышать свежим воздухом и засыпать под звуки природы. Чтобы знала, как растёт хлеб, откуда берётся мёд и сколько тепла может дать родная земля.<br/><br/>Мне захотелось, чтобы она росла среди природы, в окружении семьи, училась любить землю, ценить труд и радоваться простым вещам.<br/><br/>Так началась наша история возвращения домой. Так родилась Цикада Ферма».</blockquote>
 <div class="story-emblem"><img alt="" height="48" src="assets/cicada-original.jpg" width="48"/><span>По рассказу основателя фермы</span></div>
 <a class="text-button story-photo-link" href="#photo-story">Смотреть фотоисторию</a>
@@ -207,7 +314,7 @@
 </section>
 <section aria-labelledby="photo-story-title" class="shell section photo-story" id="photo-story">
 <div class="section-head">
-<div><p class="eyebrow"><span class="line"></span> Из семейного архива</p><h2 id="photo-story-title">Шаг за шагом</h2></div>
+<div><p class="eyebrow"><span class="line"></span> Из семейного архива</p><h2 id="photo-story-title">Фотоальбом</h2></div>
 <p>Здесь настоящие кадры нашей работы: от первых грядок и построек до урожая, молодняка и пасеки. Они показывают, как менялось хозяйство.</p>
 </div>
 <article aria-labelledby="photo-ground" class="photo-chapter">
@@ -388,9 +495,11 @@
 <h2>Поддержать ферму</h2>
 <p>Хотим сами готовить корм для птицы и обрабатывать больше земли. Помочь можно деньгами или материалами, которые ещё послужат в хозяйстве.</p>
 <div class="aid-stats"><div>Собрано вместе<b id="aid-sum">525 ₽</b></div><div>Бюджет на технику<b id="aid-budget">1 910 500 ₽</b></div><div>Осталось собрать<b id="aid-left">1 909 975 ₽</b></div></div>
+<div class="aid-meter" id="common-progress"></div>
+<p class="aid-note" id="aid-breakdown"></p>
 <p class="aid-note">Считаем только две покупки. Доставку в Пластун, семена и полевые работы в бюджет пока не включали. Цены продавцов могут измениться.</p>
 <div class="aid-grid">
-<article id="goal-granulator"><a href="assets/farm-granulator.webp" target="_blank" rel="noopener"><img src="assets/farm-granulator.webp" alt="Гранулятор КИЭ-4ПРО — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 01</small><h3>Гранулятор КИЭ-4ПРО</h3><p>Будем перерабатывать подготовленное зерно в гранулы для птицы. Так сможем делать корм небольшими партиями прямо на ферме.</p><strong data-cost="60500">60 500 ₽</strong><p class="aid-note">Цена в магазине «ТД Посад»</p><a class="button button-green" href="https://www.tdposad.ru/sadovaya-tehnika/granulyatory/granulyator-kie-4pro/" target="_blank" rel="noopener noreferrer">Посмотреть гранулятор ↗</a></div></article><article id="goal-tractor"><a href="assets/farm-tractor.jpg" target="_blank" rel="noopener"><img src="assets/farm-tractor.jpg" alt="Трактор Yanmar AF350 — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 02</small><h3>Трактор Yanmar AF350</h3><p>Фрезой подготовим землю под посев, а ковшом сможем перевозить грунт и расчищать снег. </p><strong data-cost="1850000">1 850 000 ₽</strong><p class="aid-note">Ориентир по предложениям Дрома во Владивостоке. Цену и комплектацию уточним у продавца.</p><a class="button button-green" href="https://auto.drom.ru/spec/vladivostok/yanmar/af350/farm/tractor/447063781.html" target="_blank" rel="noopener noreferrer">Посмотреть AF350 на Дроме ↗</a></div></article>
+<article id="goal-granulator"><a href="assets/farm-granulator.webp" target="_blank" rel="noopener"><img src="assets/farm-granulator.webp" alt="Гранулятор КИЭ-4ПРО — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 01</small><h3>Гранулятор КИЭ-4ПРО</h3><p>Будем перерабатывать подготовленное зерно в гранулы для птицы. Так сможем делать корм небольшими партиями прямо на ферме.</p><strong data-cost="60500">60 500 ₽</strong><p class="aid-note">Цена в магазине «ТД Посад»</p><a class="button button-green" href="https://www.tdposad.ru/sadovaya-tehnika/granulyatory/granulyator-kie-4pro/" target="_blank" rel="noopener noreferrer">Посмотреть гранулятор →</a></div></article><article id="goal-tractor"><a href="assets/farm-tractor.jpg" target="_blank" rel="noopener"><img src="assets/farm-tractor.jpg" alt="Трактор Yanmar AF350 — открыть фото целиком" loading="lazy"></a><div class="aid-body"><small>Цель 02</small><h3>Трактор Yanmar AF350</h3><p>Фрезой подготовим землю под посев, а ковшом сможем перевозить грунт и расчищать снег. </p><strong data-cost="1850000">1 850 000 ₽</strong><p class="aid-note">Ориентир по предложениям Дрома во Владивостоке. Цену и комплектацию уточним у продавца.</p><a class="button button-green" href="https://auto.drom.ru/spec/vladivostok/yanmar/af350/farm/tractor/447063781.html" target="_blank" rel="noopener noreferrer">Посмотреть AF350 на Дроме →</a></div></article>
 </div>
 <div class="aid-grid">
 <article class="aid-body"><h3>Кто сколько смог</h3><p>Спасибо за каждый вклад. Суммы вносим вручную, имена не публикуем.</p>
@@ -400,25 +509,23 @@
 <ul><li><b>Дерево</b> — старые доски, брус, рейки и фанера без гнили.</li><li><b>Металл</b> — трубы, уголки, профиль, листовой металл и сетка.</li><li><b>Для построек</b> — кровельные листы, целые окна, двери и крепёж.</li></ul>
 <p>Пожалуйста, позвоните до поездки. Расскажите, что есть, сколько и где забрать. Вместе решим, как передать материалы.</p>
 <a class="button button-honey" href="tel:+79242364554">Позвонить на ферму</a>
-<div id="goal-fields"><h3>Новые поля</h3><p>Здесь планируем сеять кукурузу, картофель и фацелию для пчёл. Смету на освоение земли опубликуем отдельно.</p></div></article>
+</article></div>
+<details id="aid-report"><summary>Отчёт о помощи и расходах</summary>
+<p id="aid-asof"></p>
+<ul id="expense-log"></ul>
+<p>Нам подарили 3 м³ досок. Из них построили помещения для животных. <a href="#photo-building">Фотографии стройки →</a></p>
+</details>
+<details><summary>Чему ещё можно помочь</summary>
+<ul class="wish-list">
+<li id="goal-house"><b>Апидомик.</b> Подбираем материалы для домика на двоих и отсека для ульев. <a href="apiary/#honey-house">Эскиз домика →</a></li>
+<li id="goal-apiary"><b>Расширение пасеки.</b> Пригодятся корпуса ульев и рамки.</li>
+<li id="goal-coop"><b>Птичник.</b> Для новых секций нужны брус, доска и сетка.</li>
+<li id="goal-fields"><b>Новые поля.</b> Планируем посадить кукурузу, картофель и фацелию для пчёл.</li>
+</ul>
+<p>Для этих четырёх проектов пока готовим сметы. В общую сумму на технику они не входят.</p></details>
+<details><summary>Как помочь деньгами</summary><p>Чтобы обсудить помощь, <a href="#contacts">свяжитесь с нами</a>. На сайте нет приёма платежей. Материалы учитываем отдельно от денег.</p></details>
 </div>
-<details><summary>Как помочь деньгами и посмотреть расходы</summary><p>Сайт пока не принимает платежи. Чтобы обсудить помощь, <a href="#contacts">свяжитесь с нами</a>. Материалы учитываем отдельно от денег. Отчёт о покупках пока не опубликован.</p></details>
-</div>
-<script>
-(()=>{
- const gifts=[10,75,400,10,30];
- const rub=n=>n.toLocaleString('ru-RU')+' ₽';
- const budget=[...document.querySelectorAll('#support [data-cost]')].reduce((a,e)=>a+Number(e.dataset.cost),0);
- let sum=0;
- const log=document.getElementById('aid-log');
- for(let i=0;i<Math.max(10,gifts.length);i++){
-  const gift=gifts[i],row=log.insertRow();
-  sum+=gift??0;
-  [i+1,gift?'Без имени':'—',gift?rub(gift):'—',gift?rub(sum):'—'].forEach(value=>row.insertCell().textContent=value);
- }
- for(const [id,value] of Object.entries({sum,total:sum,budget,left:Math.max(0,budget-sum)}))document.getElementById('aid-'+id).textContent=rub(value);
-})();
-</script></section>
+</section>
 </main>
 <footer class="footer"><div class="shell footer-layout">
 <a class="brand" href="#top"><img alt="" height="45" src="assets/mark.png" width="45"/><span>Цикада Ферма<small>Семейное хозяйство</small></span></a>
@@ -449,3 +556,4 @@
 </dialog>
 </body>
 </html>
+

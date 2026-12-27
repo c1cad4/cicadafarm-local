@@ -1,26 +1,34 @@
 const zones = {
+  pond: {
+    title: 'Пруд и утки', status: 'У воды',
+    text: 'Утки любят гулять по берегу. Если присмотреться к пруду на карте, можно увидеть, как они расходятся по воде и снова плывут вместе.'
+  },
+  grove: {
+    title: 'Сад и молодые дубы', status: 'Цикада Лес',
+    text: 'В саду растут яблони и груши. А для будущей дубравы мы собирали жёлуди. За два года посадили более 3 200 дубов.'
+  },
   apiary: {
-    icon: '✿', title: 'Пасека', status: 'Работает',
+    title: 'Пасека', status: 'Работает',
     text: 'В нижнем левом углу участка живут наши пчёлы. Четыре роя мы поймали сами, ещё три семьи нам подарили. Сеем для них фацелию и даём цвести дикому разнотравью. Хотим развивать пасеку с минимальным применением химических средств и следить за здоровьем семей.'
   },
   barns: {
-    icon: '⌂', title: 'Птичник и козы', status: 'Работает',
+    title: 'Птичник и козы', status: 'Работает',
     text: 'Белые постройки стоят в верхней части карты. Здесь курятник, индюшатник, помещения для индоуток и гусей и козлятник. У нас две козы и козёл. Для животных выращиваем тыквы и кабачки, в корм используем сою, кукурузу и пшено. Для кроликов планируем отдельный вольер.'
   },
   garden: {
-    icon: '❧', title: 'Огород и ягоды', status: 'Работает',
+    title: 'Огород и ягоды', status: 'Работает',
     text: 'На грядках растут тыквы и кабачки. В ягоднике собираем клубнику, смородину и крыжовник. Когда приходит сезон, собираем и сушим иван-чай.'
   },
   field: {
-    icon: '✾', title: 'Медоносное поле', status: 'Сеем каждый сезон',
+    title: 'Медоносное поле', status: 'Сеем каждый сезон',
     text: 'Сеем фацелию и сохраняем цветущее разнотравье для пчёл. С приобретением трактора хотим расширить посевы медоносов, кукурузы и картофеля, а часть зерновых использовать для собственных кормов.'
   },
   compost: {
-    icon: '♧', title: 'Компостер', status: 'Часть хозяйства',
+    title: 'Компостер', status: 'Часть хозяйства',
     text: 'Компостируем навоз и растительные остатки. Созревший компост идёт на грядки, а по наличию предлагаем его тем, кто хочет улучшить землю у себя.'
   },
   house: {
-    icon: '⌂', title: 'Апидомик «Медовый дом»', status: 'Планируем',
+    title: 'Апидомик «Медовый дом»', status: 'Планируем',
     text: 'Рядом с пасекой хотим поставить домик на двоих. Сюда можно будет прийти почитать, помедитировать или вздремнуть под тихий гул пчёл.',
     description: 'В «Медовом доме» планируем две кушетки, панорамное окно и отдельный отсек для ульев. Хочется, чтобы гости могли спокойно полежать, услышать жужжание и почувствовать запах мёда и воска. На эскизе показаны фасад, план помещения и устройство ульевого отсека.',
     image: 'assets/apihouse-plan.jpg',
@@ -28,7 +36,7 @@ const zones = {
     caption: 'Эскиз. Нажмите на изображение, чтобы открыть его в полном размере.'
   },
   capsules: {
-    icon: '☼', title: 'Капсулы «Рассвет»', status: 'Концепция',
+    title: 'Капсулы «Рассвет»', status: 'Концепция',
     text: 'У левого края поля хотим разместить панорамные капсулы для отдыха на природе летом и зимой.',
     description: 'Летом под прозрачным куполом можно будет наблюдать за листвой и полевыми травами. Зимой — укутаться в плед и смотреть на снег и рассвет. Планируем сделать капсулы удобными для тихого отдыха в оба сезона.',
     seasons: {
@@ -36,6 +44,19 @@ const zones = {
       winter: { image: 'assets/rassvet-winter.jpg', alt: 'Капсула «Рассвет» в заснеженном лесу', caption: 'Зимняя визуализация проекта.' }
     }
   }
+};
+
+// Photo archive key, alternative text and next destination for each stop.
+const zoneMedia = {
+  apiary: ['archive-16','Улей среди зелени','apiary/','Пойти на пасеку'],
+  barns: ['archive-00','Козлята в деревянном домике','#photo-farm-life','Посмотреть животных'],
+  garden: ['vegetables','Овощи с наших грядок','#photo-harvest','Что мы собрали'],
+  field: ['archive-22','Пчела на цветке','apiary/#meadow','Что цветёт для пчёл'],
+  compost: ['archive-27','Работы на участке, где готовим почву','#photo-ground','Первые грядки'],
+  house: ['apihouse-plan','Эскиз апидомика'],
+  capsules: ['rassvet-summer','Летний эскиз капсулы'],
+  pond: ['pond-ducks','Утки на берегу пруда','#yard','Заглянуть во двор'],
+  grove: ['archive-21','Груша на ветке','forest/','Открыть карту посадок']
 };
 
 const pins = [...document.querySelectorAll('[data-zone]')];
@@ -51,7 +72,16 @@ function selectZone(key) {
   const zone = zones[key];
   selectedZone = key;
   pins.forEach(pin => pin.setAttribute('aria-pressed', pin.dataset.zone === key));
-  document.querySelector('#zone-icon').textContent = zone.icon;
+  const [image,alt,href,label] = zoneMedia[key];
+  const photo = document.querySelector('#zone-photo');
+  const next = document.querySelector('#zone-next');
+  const base = 'assets/photo-story/'+image;
+  photo.alt = alt;
+  photo.src = zone.description ? 'assets/'+image+'.jpg' : base+'-small.webp';
+  photo.parentElement.href = zone.description ? photo.src : base+'.webp';
+  next.hidden = !href;
+  if (href) { next.href = href; next.textContent = label; }
+  zonePicker.value = key;
   document.querySelector('#zone-title').textContent = zone.title;
   document.querySelector('#zone-status').textContent = zone.status;
   document.querySelector('#zone-text').textContent = zone.text;
@@ -80,6 +110,13 @@ function openProject(key) {
   dialog.showModal();
 }
 
+const zonePicker = document.querySelector('#zone-picker');
+for (const pin of pins) {
+  const name = pin.textContent.trim();
+  pin.setAttribute('aria-label',name);
+  zonePicker.add(new Option(name,pin.dataset.zone));
+}
+zonePicker.addEventListener('change',()=>selectZone(zonePicker.value));
 pins.forEach(pin => pin.addEventListener('click', () => {
   selectZone(pin.dataset.zone);
   if (zones[pin.dataset.zone].description) openProject(pin.dataset.zone);
@@ -120,3 +157,4 @@ photoDialog.addEventListener('keydown', event => {
     showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   }
 });
+

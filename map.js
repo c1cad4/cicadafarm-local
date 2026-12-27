@@ -133,6 +133,24 @@
   [[686,492],[710,496],[733,499]].forEach(([x,y]) => building(x,y,22,18,'#8e6648','#7f7351',.1));
   polygon(land,boundary,null,'#fff6d2a8',3);
 
+  // The pond sits beneath the lane, inside the schematic boundary.
+  oval(land,537,580,68,31,'#af9f67');
+  oval(land,535,578,64,28,'#739b93');
+  oval(land,536,580,58,22,'#95b9a9');
+  for(let i=0;i<11;i++) oval(land,483+random()*100,566+random()*20,4,1,'#d7e5cd');
+
+  function duck(x,y,direction) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(direction,1);
+    oval(ctx,-4,4,13,1.3,'#ecf5df');
+    oval(ctx,0,0,8,4,'#ffecbb');
+    oval(ctx,-2,-1,5,2.5,'#ae805e');
+    oval(ctx,6,-5,4,4,'#314e40');
+    polygon(ctx,[[9,-6],[15,-4],[9,-3]],'#ee9e48');
+    ctx.restore();
+  }
+
   function bee(x,y) {
     oval(ctx,x-3,y-4,3.8,2.4,'#fff8df');
     oval(ctx,x+3,y-4,3.8,2.4,'#fff8df');
@@ -166,6 +184,10 @@
   function render(time) {
     const phase = motion.matches ? 0 : time / 1000;
     ctx.drawImage(background,0,0);
+    for (let i=0; i<3; i++) {
+      const t=phase*.55+i*2.1;
+      duck(532+Math.sin(t)*39,570+Math.cos(t)*10,Math.sign(Math.cos(t)) || 1);
+    }
     for (let i=0; i<10; i++) bee(165+i*10+Math.cos(phase*1.7+i)*16,427+i%3*13+Math.sin(phase*2+i)*13);
     for (let i=0; i<6; i++) animal(590+i*23+Math.sin(phase+i)*13,216+i%2*13,'chicken');
     for (let i=0; i<3; i++) animal(731+i*24+Math.sin(phase*.75+i)*11,268+i%2*16,'goat');
@@ -197,3 +219,4 @@
   }
   updateMotion();
 })();
+

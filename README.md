@@ -2,14 +2,21 @@
 
 # CicadaFarm Local
 
-**Explore CicadaFarm through its map, seasons and farm produce.**
+[Ферма](https://c1cad4.github.io/cicadafarm-local/) · [Лавка и рецепты](eggs/index.html) · [Пасека](apiary/index.html) · [Цикада Лес](forest/index.html)
 
-`python3 -m http.server 8000 --bind 127.0.0.1` → [local preview](http://127.0.0.1:8000/)
+Статический сайт на GitHub Pages. Для локальной проверки запустите `python3 -m http.server 8000 --bind 127.0.0.1` и откройте [главную](http://127.0.0.1:8000/).
 
-Open [the egg page](http://127.0.0.1:8000/eggs/) separately to check its layout. The site uses static HTML, CSS and JavaScript.
+### Как обновлять записи
 
-**Edit** · [Zone descriptions](app.js) · [Map](map.js) · [Seasonal audio](seasons-music.js) · [Styles](style.css)
+В [farm-log.js](farm-log.js) хранится публичный журнал без имён и платёжных данных.
 
----
+- В `harvest` добавляйте по одной записи с полями `date` (ГГГГ-ММ-ДД) и `eggs` (целое число) на каждый день. Сегодняшняя дата определяется в часовом поясе Пластуна. Пропущенная дата и нулевой сбор отображаются по-разному.
+- В `notes` хранятся наблюдения за месяц. Датированные истории и фото находятся в [разделе дневника](index.html#diary).
+- В `gifts` у каждого взноса есть сумма в рублях `rub`. Если даритель указал цель, добавьте `goal` со значением `granulator` или `tractor`. Общие взносы входят только в общий счётчик. Стоимость техники берётся из атрибутов `data-cost` в [index.html](index.html).
+- В `expenses` указывайте только расходы из сбора на технику. Поля каждой записи — `date`, `rub`, `title`. Сумма поступлений показывает прогресс сбора, остаток в отчёте учитывает расходы. Обновляйте `updated` вместе с финансовыми записями.
 
-[Home](index.html) · [Eggs](eggs/index.html) · [Assets](assets/)
+### Как устроен сайт
+
+[Альманах](almanac.js) рассчитывает восход и закат для центра Пластуна. Почасовой прогноз даёт [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Описания переведены, числа округлены. Используются координаты посёлка и локальный кэш. При росте трафика перенесите запросы на кэширующий сервер в соответствии с [условиями поставщика](https://api.met.no/doc/TermsOfService).
+
+[Карта](map.js) · [Точки и фотографии](app.js) · [Сезоны и музыка](seasons-music.js) · [Двор, отчёт и альбом](farm.js) · [Сад и пасека](chapters.js)
